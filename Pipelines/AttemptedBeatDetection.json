@@ -1,0 +1,335 @@
+{
+  "variables": [
+    {
+      "name": "vumeter",
+      "variable_id": 0,
+      "datatype_id": 2,
+      "input_path": "vumeter",
+      "length": 3
+    }
+  ],
+  "steps": [
+    {
+      "nodes": [
+        {
+          "node_id": 0,
+          "class_id": 42,
+          "title": "Indexed Variable Read",
+          "x": -4.274453682364813,
+          "y": -4.669471519172792,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 4,
+              "value": 0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 1,
+              "value": 0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": 0.0
+            }
+          ]
+        },
+        {
+          "node_id": 1,
+          "class_id": 3,
+          "title": "Multiply",
+          "x": -1.054290276755684,
+          "y": -4.491688767554832,
+          "inputs": [
+            {
+              "source_node": 3,
+              "source_output": 0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": 40.0
+            }
+          ]
+        },
+        {
+          "node_id": 2,
+          "class_id": 29,
+          "title": "Max",
+          "x": 0.09213909107268581,
+          "y": -4.50523761399038,
+          "inputs": [
+            {
+              "source_node": 1,
+              "source_output": 0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": 0.01
+            }
+          ]
+        },
+        {
+          "node_id": 3,
+          "class_id": 2,
+          "title": "Subtract",
+          "x": -2.283410548819891,
+          "y": -4.583467561652733,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": 0.005
+            }
+          ]
+        },
+        {
+          "node_id": 4,
+          "class_id": 18,
+          "title": "Integrate",
+          "x": 6.327549961718916,
+          "y": -3.6783067797104447,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": -3.0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": 1.0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 6,
+              "value": false
+            },
+            {
+              "source_node": 7,
+              "source_output": 1
+            }
+          ]
+        },
+        {
+          "node_id": 5,
+          "class_id": 21,
+          "title": "Color Viewer",
+          "x": 8.411161229756173,
+          "y": -2.299516091267648,
+          "inputs": [
+            {
+              "source_node": 4,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 6,
+          "class_id": 67,
+          "title": "Differentiate",
+          "x": 0.8897916440003613,
+          "y": -3.373591580865935,
+          "inputs": [
+            {
+              "source_node": 2,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 7,
+          "class_id": 68,
+          "title": "Trigger",
+          "x": 2.4467431470280436,
+          "y": -3.2037799492969476,
+          "inputs": [
+            {
+              "source_node": 15,
+              "source_output": 0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": 1.4
+            },
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": -0.9000000000000004
+            }
+          ]
+        },
+        {
+          "node_id": 8,
+          "class_id": 20,
+          "title": "Number Viewer",
+          "x": 3.894904235912125,
+          "y": -2.6207227173278733,
+          "inputs": [
+            {
+              "source_node": 7,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 9,
+          "class_id": 58,
+          "title": "Event Counter",
+          "x": 5.184007762333759,
+          "y": -2.1793609490101673,
+          "inputs": [
+            {
+              "source_node": 7,
+              "source_output": 1
+            },
+            {
+              "source_node": null,
+              "datatype_id": 9
+            },
+            {
+              "source_node": null,
+              "datatype_id": 9
+            }
+          ]
+        },
+        {
+          "node_id": 10,
+          "class_id": 16,
+          "title": "Modulo",
+          "x": 6.311310612675556,
+          "y": -0.747740692967688,
+          "inputs": [
+            {
+              "source_node": 9,
+              "source_output": 0
+            },
+            {
+              "source_node": 12,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 11,
+          "class_id": 41,
+          "title": "Number Sequence",
+          "x": 6.401891227909932,
+          "y": 0.12050286782332797,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 1,
+              "value": 0
+            },
+            {
+              "source_node": 12,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 12,
+          "class_id": 46,
+          "title": "Integer",
+          "x": 4.741146660038838,
+          "y": -0.3056671791737422,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 1,
+              "value": 9
+            }
+          ]
+        },
+        {
+          "node_id": 13,
+          "class_id": 27,
+          "title": "Equal",
+          "x": 7.979318986698994,
+          "y": -0.48391574332169096,
+          "inputs": [
+            {
+              "source_node": 10,
+              "source_output": 0
+            },
+            {
+              "source_node": 11,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 14,
+          "class_id": 21,
+          "title": "Color Viewer",
+          "x": 9.399758544209298,
+          "y": -0.2801960610552463,
+          "inputs": [
+            {
+              "source_node": 13,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 15,
+          "class_id": 66,
+          "title": "Slope Limiter",
+          "x": 2.191963379922951,
+          "y": -4.5858684373717775,
+          "inputs": [
+            {
+              "source_node": 16,
+              "source_output": 0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": 80.0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": -80.0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 9
+            }
+          ]
+        },
+        {
+          "node_id": 16,
+          "class_id": 3,
+          "title": "Multiply",
+          "x": 0.7976737362162041,
+          "y": -2.051177237247426,
+          "inputs": [
+            {
+              "source_node": 3,
+              "source_output": 0
+            },
+            {
+              "source_node": 6,
+              "source_output": 0
+            }
+          ]
+        }
+      ],
+      "name": "Beat Detection",
+      "enabled": true,
+      "active_if": {
+        "value": null
+      }
+    }
+  ],
+  "groups": []
+}

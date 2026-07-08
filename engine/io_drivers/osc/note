@@ -1,0 +1,6 @@
+this code does not implement the full osc 1.0 specification
+
+
+it does most notably not implement:
+    - bundles
+    - pattern matching

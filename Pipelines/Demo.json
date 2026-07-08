@@ -1,0 +1,2427 @@
+{
+  "variables": [
+    {
+      "name": "Pan",
+      "variable_id": 0,
+      "datatype_id": 2,
+      "length": 10
+    },
+    {
+      "name": "Tilt",
+      "variable_id": 1,
+      "datatype_id": 2,
+      "length": 10
+    },
+    {
+      "name": "Fader",
+      "variable_id": 2,
+      "datatype_id": 2,
+      "input_path": "/fader"
+    },
+    {
+      "name": "Universe",
+      "variable_id": 3,
+      "datatype_id": 1,
+      "output_path": "universe",
+      "length": 512
+    },
+    {
+      "name": "Color",
+      "variable_id": 4,
+      "datatype_id": 5,
+      "length": 10
+    }
+  ],
+  "steps": [
+    {
+      "nodes": [
+        {
+          "node_id": 0,
+          "class_id": 71,
+          "title": "Time",
+          "x": 0.01775592108151547,
+          "y": -2.3650136845772822,
+          "inputs": []
+        },
+        {
+          "node_id": 1,
+          "class_id": 16,
+          "title": "Modulo",
+          "x": 1.8168335639037805,
+          "y": -2.4045587285225944,
+          "inputs": [
+            {
+              "source_node": 2,
+              "source_output": 0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": 2.0
+            }
+          ]
+        },
+        {
+          "node_id": 2,
+          "class_id": 30,
+          "title": "Round",
+          "x": 0.7799825629272181,
+          "y": -2.3994566014473984,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 3,
+          "class_id": 19,
+          "title": "Write Variable",
+          "x": 2.9110999823608106,
+          "y": -2.2396545232003287,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 4,
+              "value": 4
+            },
+            {
+              "source_node": 1,
+              "source_output": 0
+            }
+          ]
+        }
+      ],
+      "name": "On-Off",
+      "enabled": true,
+      "active_if": {
+        "value": null
+      }
+    },
+    {
+      "nodes": [
+        {
+          "node_id": 0,
+          "class_id": 71,
+          "title": "Time",
+          "x": -0.09195111016848467,
+          "y": -2.325817517585095,
+          "inputs": []
+        },
+        {
+          "node_id": 1,
+          "class_id": 16,
+          "title": "Modulo",
+          "x": 2.5847447747344687,
+          "y": -2.2879860412896234,
+          "inputs": [
+            {
+              "source_node": 4,
+              "source_output": 0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": 2.0
+            }
+          ]
+        },
+        {
+          "node_id": 2,
+          "class_id": 30,
+          "title": "Round",
+          "x": 0.7799825629272181,
+          "y": -2.3994566014473984,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 3,
+          "class_id": 19,
+          "title": "Write Variable",
+          "x": 3.807487189514131,
+          "y": -2.2556244476121026,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 4,
+              "value": 4
+            },
+            {
+              "source_node": 1,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 4,
+          "class_id": 1,
+          "title": "Add",
+          "x": 1.7341164730376923,
+          "y": -2.1461808915436826,
+          "inputs": [
+            {
+              "source_node": 2,
+              "source_output": 0
+            },
+            {
+              "source_node": 5,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 5,
+          "class_id": 41,
+          "title": "Ascending Integers",
+          "x": 0.09564016723632829,
+          "y": -1.6439473876953117,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 1,
+              "value": 0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 1,
+              "value": 10
+            }
+          ]
+        }
+      ],
+      "name": "Even-Odd",
+      "enabled": true,
+      "active_if": {
+        "value": null
+      }
+    },
+    {
+      "nodes": [
+        {
+          "node_id": 0,
+          "class_id": 71,
+          "title": "Time",
+          "x": 0.4382602545776091,
+          "y": -2.3523815739815794,
+          "inputs": []
+        },
+        {
+          "node_id": 1,
+          "class_id": 19,
+          "title": "Write Variable",
+          "x": 3.8767137077636398,
+          "y": -0.12068485410624286,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 4,
+              "value": 4
+            },
+            {
+              "source_node": 8,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 2,
+          "class_id": 1,
+          "title": "Add",
+          "x": 2.371618288833591,
+          "y": -2.1351541337311826,
+          "inputs": [
+            {
+              "source_node": 4,
+              "source_output": 0
+            },
+            {
+              "source_node": 5,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 3,
+          "class_id": 41,
+          "title": "Ascending Integers",
+          "x": -0.30551843261718714,
+          "y": -1.5922503814697255,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 1,
+              "value": 0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 1,
+              "value": 10
+            }
+          ]
+        },
+        {
+          "node_id": 4,
+          "class_id": 3,
+          "title": "Multiply",
+          "x": 1.17754165649414,
+          "y": -2.37279734802246,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": 120.0
+            }
+          ]
+        },
+        {
+          "node_id": 5,
+          "class_id": 3,
+          "title": "Multiply",
+          "x": 1.1899321289062494,
+          "y": -1.5355556488037103,
+          "inputs": [
+            {
+              "source_node": 3,
+              "source_output": 0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": 40.0
+            }
+          ]
+        },
+        {
+          "node_id": 6,
+          "class_id": 5,
+          "title": "Sine",
+          "x": 2.0765835756073003,
+          "y": -0.19524016238021735,
+          "inputs": [
+            {
+              "source_node": 7,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 7,
+          "class_id": 3,
+          "title": "Multiply",
+          "x": 3.1600783265838617,
+          "y": -1.7369402562217688,
+          "inputs": [
+            {
+              "source_node": 2,
+              "source_output": 0
+            },
+            {
+              "source_node": 10,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 8,
+          "class_id": 62,
+          "title": "Mix",
+          "x": 2.9191290365308875,
+          "y": -0.470041905895231,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": 0.5
+            },
+            {
+              "source_node": 6,
+              "source_output": 0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": 1.0
+            }
+          ],
+          "group_id": 0
+        },
+        {
+          "node_id": 9,
+          "class_id": 51,
+          "title": "Pi",
+          "x": -0.29050914706286357,
+          "y": -0.68476444007492,
+          "inputs": []
+        },
+        {
+          "node_id": 10,
+          "class_id": 4,
+          "title": "Divide",
+          "x": 0.2332078939527613,
+          "y": -0.6809523062858576,
+          "inputs": [
+            {
+              "source_node": 9,
+              "source_output": 0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": 180.0
+            }
+          ]
+        }
+      ],
+      "name": "Sine Wave",
+      "enabled": true,
+      "active_if": {
+        "value": null
+      }
+    },
+    {
+      "nodes": [
+        {
+          "node_id": 0,
+          "class_id": 62,
+          "title": "Mix",
+          "x": 0.125371093750001,
+          "y": -1.1840722656249998,
+          "inputs": [
+            {
+              "source_node": 1,
+              "source_output": 0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 5,
+              "red": 1.0,
+              "green": 0.4837365719552387,
+              "blue": 0.0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 5,
+              "red": 0.0,
+              "green": 0.9498549955487561,
+              "blue": 1.0
+            }
+          ],
+          "group_id": 0
+        },
+        {
+          "node_id": 1,
+          "class_id": 17,
+          "title": "Read Variable",
+          "x": -1.426589094543457,
+          "y": -1.1890129806518548,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 4,
+              "value": 4
+            }
+          ]
+        },
+        {
+          "node_id": 2,
+          "class_id": 19,
+          "title": "Write Variable",
+          "x": 1.0993368041992184,
+          "y": -0.8435071868896475,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 4,
+              "value": 4
+            },
+            {
+              "source_node": 0,
+              "source_output": 0
+            }
+          ]
+        }
+      ],
+      "name": "Mix Colors",
+      "enabled": true,
+      "active_if": {
+        "value": null
+      }
+    },
+    {
+      "nodes": [
+        {
+          "node_id": 0,
+          "class_id": 17,
+          "title": "Read Variable",
+          "x": -1.7778234603881828,
+          "y": -0.3018864852905274,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 4,
+              "value": 4
+            }
+          ]
+        },
+        {
+          "node_id": 1,
+          "class_id": 19,
+          "title": "Write Variable",
+          "x": 0.8110192738252513,
+          "y": -0.26383405600155063,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 4,
+              "value": 4
+            },
+            {
+              "source_node": 2,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 2,
+          "class_id": 62,
+          "title": "Lowpass",
+          "x": -0.3290062617582423,
+          "y": -0.26266562580781816,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 0
+            }
+          ],
+          "group_id": 1
+        }
+      ],
+      "name": "Lowpass",
+      "enabled": true,
+      "active_if": {
+        "value": null
+      }
+    },
+    {
+      "nodes": [
+        {
+          "node_id": 0,
+          "class_id": 19,
+          "title": "Write Variable",
+          "x": -0.46822265625000004,
+          "y": -2.8731817626953124,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 4,
+              "value": 0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": 30.0
+            }
+          ]
+        },
+        {
+          "node_id": 1,
+          "class_id": 19,
+          "title": "Write Variable",
+          "x": -0.46661151961173064,
+          "y": -2.175455756533576,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 4,
+              "value": 1
+            },
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": 45.0
+            }
+          ]
+        }
+      ],
+      "name": "Position",
+      "enabled": true,
+      "active_if": {
+        "value": null
+      }
+    },
+    {
+      "nodes": [
+        {
+          "node_id": 0,
+          "class_id": 5,
+          "title": "Sine",
+          "x": -0.5085535781860351,
+          "y": -2.519545508422852,
+          "inputs": [
+            {
+              "source_node": 1,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 1,
+          "class_id": 71,
+          "title": "Time",
+          "x": -1.6136347778320308,
+          "y": -1.877087355422973,
+          "inputs": []
+        },
+        {
+          "node_id": 2,
+          "class_id": 6,
+          "title": "Cosine",
+          "x": -0.6438002899169917,
+          "y": -0.8373147550964357,
+          "inputs": [
+            {
+              "source_node": 1,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 3,
+          "class_id": 1,
+          "title": "Add",
+          "x": 1.604841787109375,
+          "y": -2.65317675239563,
+          "inputs": [
+            {
+              "source_node": 4,
+              "source_output": 0
+            },
+            {
+              "source_node": 6,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 4,
+          "class_id": 17,
+          "title": "Read Variable",
+          "x": 0.27631519012451333,
+          "y": -3.0768862688446044,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 4,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "node_id": 5,
+          "class_id": 19,
+          "title": "Write Variable",
+          "x": 2.493211982421875,
+          "y": -2.475081252059938,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 4,
+              "value": 0
+            },
+            {
+              "source_node": 3,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 6,
+          "class_id": 3,
+          "title": "Multiply",
+          "x": 0.2721185693359387,
+          "y": -2.331387097091675,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 0
+            },
+            {
+              "source_node": 11,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 7,
+          "class_id": 19,
+          "title": "Write Variable",
+          "x": 2.5103643017578126,
+          "y": -0.63457479034424,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 4,
+              "value": 1
+            },
+            {
+              "source_node": 8,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 8,
+          "class_id": 1,
+          "title": "Add",
+          "x": 1.6143430325317394,
+          "y": -0.8078098421478277,
+          "inputs": [
+            {
+              "source_node": 10,
+              "source_output": 0
+            },
+            {
+              "source_node": 9,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 9,
+          "class_id": 3,
+          "title": "Multiply",
+          "x": 0.32770767700195425,
+          "y": -0.6707903233337404,
+          "inputs": [
+            {
+              "source_node": 11,
+              "source_output": 0
+            },
+            {
+              "source_node": 2,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 10,
+          "class_id": 17,
+          "title": "Read Variable",
+          "x": 0.28639367706299,
+          "y": -1.3723351774597168,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 4,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "node_id": 11,
+          "class_id": 47,
+          "title": "Float",
+          "x": -0.8683544921874997,
+          "y": -1.7331817626953119,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": 20.0
+            }
+          ]
+        }
+      ],
+      "name": "Relative Circle",
+      "enabled": true,
+      "active_if": {
+        "value": null
+      }
+    },
+    {
+      "nodes": [
+        {
+          "node_id": 0,
+          "class_id": 17,
+          "title": "Read Variable",
+          "x": -1.2030175781249994,
+          "y": -0.2805053710937502,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 4,
+              "value": 2
+            }
+          ]
+        },
+        {
+          "node_id": 1,
+          "class_id": 17,
+          "title": "Read Variable",
+          "x": -1.1945947265624994,
+          "y": -0.8498712158203121,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 4,
+              "value": 4
+            }
+          ]
+        },
+        {
+          "node_id": 2,
+          "class_id": 3,
+          "title": "Multiply",
+          "x": 0.3730957031249993,
+          "y": -0.5405316162109379,
+          "inputs": [
+            {
+              "source_node": 1,
+              "source_output": 0
+            },
+            {
+              "source_node": 0,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 3,
+          "class_id": 19,
+          "title": "Write Variable",
+          "x": 1.2455761718749994,
+          "y": -0.3595751953125008,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 4,
+              "value": 4
+            },
+            {
+              "source_node": 2,
+              "source_output": 0
+            }
+          ]
+        }
+      ],
+      "name": "Dimmer",
+      "enabled": false,
+      "active_if": {
+        "value": null
+      }
+    },
+    {
+      "nodes": [
+        {
+          "node_id": 0,
+          "class_id": 62,
+          "title": "Example Moving Light",
+          "x": 0.3499598683076721,
+          "y": -1.1598381512810212,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 4,
+              "value": 3
+            },
+            {
+              "source_node": 1,
+              "source_output": 0
+            },
+            {
+              "source_node": 2,
+              "source_output": 0
+            },
+            {
+              "source_node": 3,
+              "source_output": 0
+            },
+            {
+              "source_node": 4,
+              "source_output": 0
+            }
+          ],
+          "group_id": 9
+        },
+        {
+          "node_id": 1,
+          "class_id": 62,
+          "title": "Address Generator",
+          "x": -1.7061136794146385,
+          "y": -1.6411777577119726,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 1,
+              "value": 1
+            },
+            {
+              "source_node": null,
+              "datatype_id": 1,
+              "value": 7
+            },
+            {
+              "source_node": null,
+              "datatype_id": 1,
+              "value": 10
+            }
+          ],
+          "group_id": 10
+        },
+        {
+          "node_id": 2,
+          "class_id": 17,
+          "title": "Read Variable",
+          "x": -1.6826859999712793,
+          "y": -0.7375880292107087,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 4,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "node_id": 3,
+          "class_id": 17,
+          "title": "Read Variable",
+          "x": -1.6795285903033106,
+          "y": -0.1932267895866855,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 4,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "node_id": 4,
+          "class_id": 17,
+          "title": "Read Variable",
+          "x": -1.6710811965044825,
+          "y": 0.3617999682258142,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 4,
+              "value": 4
+            }
+          ]
+        },
+        {
+          "node_id": 5,
+          "class_id": 20,
+          "title": "Number Viewer",
+          "x": 0.352056388944737,
+          "y": -0.07669632388844327,
+          "inputs": [
+            {
+              "source_node": 2,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 6,
+          "class_id": 20,
+          "title": "Number Viewer",
+          "x": 0.3543212571087997,
+          "y": 0.4745635912726893,
+          "inputs": [
+            {
+              "source_node": 3,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 7,
+          "class_id": 21,
+          "title": "Color Viewer",
+          "x": 0.35725641335879876,
+          "y": 1.0148863451789394,
+          "inputs": [
+            {
+              "source_node": 4,
+              "source_output": 0
+            }
+          ]
+        }
+      ],
+      "name": "Parameters To DMX",
+      "enabled": true,
+      "active_if": {
+        "value": null
+      }
+    }
+  ],
+  "groups": [
+    {
+      "nodes": [
+        {
+          "node_id": 0,
+          "class_id": 1,
+          "title": "Add",
+          "x": -2.4990043254179115,
+          "y": -3.1966025694903184,
+          "inputs": [
+            {
+              "source_node": 1,
+              "source_output": 0
+            },
+            {
+              "source_node": 2,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 1,
+          "class_id": 3,
+          "title": "Multiply",
+          "x": -3.3921825328153723,
+          "y": -3.5299332022723013,
+          "inputs": [
+            {
+              "source_node": 3,
+              "source_output": 0
+            },
+            {
+              "source_node": 4,
+              "source_output": 1
+            }
+          ]
+        },
+        {
+          "node_id": 2,
+          "class_id": 3,
+          "title": "Multiply",
+          "x": -3.387554108743107,
+          "y": -2.7478774344500363,
+          "inputs": [
+            {
+              "source_node": 4,
+              "source_output": 0
+            },
+            {
+              "source_node": 4,
+              "source_output": 2
+            }
+          ]
+        },
+        {
+          "node_id": 3,
+          "class_id": 2,
+          "title": "Subtract",
+          "x": -4.501333850097656,
+          "y": -3.8091820647744554,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": 1.0
+            },
+            {
+              "source_node": 4,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 4,
+          "class_id": 63,
+          "title": "Group Input",
+          "x": -5.635551582785214,
+          "y": -2.9452660803850943,
+          "inputs": []
+        },
+        {
+          "node_id": 5,
+          "class_id": 64,
+          "title": "Group Output",
+          "x": -1.7080724589628327,
+          "y": -2.846533928590661,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 0
+            }
+          ]
+        }
+      ],
+      "name": "Mix",
+      "inputs": [
+        {
+          "title": "factor"
+        },
+        {
+          "title": "val0"
+        },
+        {
+          "title": "val1"
+        }
+      ],
+      "outputs": [
+        {
+          "title": "mix"
+        }
+      ],
+      "shown_in_menu": true,
+      "menu_location": [
+        "Util"
+      ]
+    },
+    {
+      "nodes": [
+        {
+          "node_id": 0,
+          "class_id": 62,
+          "title": "Mix",
+          "x": -0.3723159332996717,
+          "y": -0.7884745076504331,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": 0.9
+            },
+            {
+              "source_node": 2,
+              "source_output": 0
+            },
+            {
+              "source_node": 1,
+              "source_output": 0
+            }
+          ],
+          "group_id": 0
+        },
+        {
+          "node_id": 1,
+          "class_id": 73,
+          "title": "Storage",
+          "x": -1.2329505678465507,
+          "y": 0.15882368472156072,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 2,
+          "class_id": 63,
+          "title": "Group Input",
+          "x": -1.4681429700429127,
+          "y": -0.5775590457285258,
+          "inputs": []
+        },
+        {
+          "node_id": 3,
+          "class_id": 64,
+          "title": "Group Output",
+          "x": 0.5250220949366406,
+          "y": -0.5187458670868255,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 0
+            }
+          ]
+        }
+      ],
+      "name": "Lowpass",
+      "inputs": [
+        {
+          "title": "signal"
+        }
+      ],
+      "outputs": [
+        {
+          "title": "smoothed"
+        }
+      ],
+      "shown_in_menu": true,
+      "menu_location": []
+    },
+    {
+      "nodes": [
+        {
+          "node_id": 0,
+          "class_id": 63,
+          "title": "Group Input",
+          "x": -6.202567849503461,
+          "y": -0.2679320820747799,
+          "inputs": []
+        },
+        {
+          "node_id": 1,
+          "class_id": 64,
+          "title": "Group Output",
+          "x": 0.6556102510824768,
+          "y": 0.6969009257377201,
+          "inputs": [
+            {
+              "source_node": 7,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 2,
+          "class_id": 2,
+          "title": "Subtract",
+          "x": -3.853133401261273,
+          "y": 0.224837830644947,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 2
+            },
+            {
+              "source_node": 0,
+              "source_output": 1
+            }
+          ]
+        },
+        {
+          "node_id": 3,
+          "class_id": 2,
+          "title": "Subtract",
+          "x": -3.839798196183147,
+          "y": 1.0230850535453375,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 4
+            },
+            {
+              "source_node": 0,
+              "source_output": 3
+            }
+          ]
+        },
+        {
+          "node_id": 4,
+          "class_id": 4,
+          "title": "Divide",
+          "x": -2.596110818253461,
+          "y": 0.8362658549369391,
+          "inputs": [
+            {
+              "source_node": 3,
+              "source_output": 0
+            },
+            {
+              "source_node": 2,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 5,
+          "class_id": 2,
+          "title": "Subtract",
+          "x": -2.6933337186440864,
+          "y": -0.3365689076363032,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 0
+            },
+            {
+              "source_node": 0,
+              "source_output": 1
+            }
+          ]
+        },
+        {
+          "node_id": 6,
+          "class_id": 3,
+          "title": "Multiply",
+          "x": -1.4034109891518973,
+          "y": 0.4505752421439704,
+          "inputs": [
+            {
+              "source_node": 5,
+              "source_output": 0
+            },
+            {
+              "source_node": 4,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 7,
+          "class_id": 1,
+          "title": "Add",
+          "x": -0.443741067276898,
+          "y": 0.5571759501517826,
+          "inputs": [
+            {
+              "source_node": 6,
+              "source_output": 0
+            },
+            {
+              "source_node": 0,
+              "source_output": 3
+            }
+          ]
+        }
+      ],
+      "name": "Map Range",
+      "inputs": [
+        {
+          "title": "input"
+        },
+        {
+          "title": "input start"
+        },
+        {
+          "title": "input end"
+        },
+        {
+          "title": "output start"
+        },
+        {
+          "title": "output end"
+        }
+      ],
+      "outputs": [
+        {
+          "title": "output"
+        }
+      ],
+      "shown_in_menu": true,
+      "menu_location": [
+        "Ranges"
+      ]
+    },
+    {
+      "nodes": [
+        {
+          "node_id": 0,
+          "class_id": 63,
+          "title": "Group Input",
+          "x": -3.741183715820312,
+          "y": -0.15296264190673803,
+          "inputs": []
+        },
+        {
+          "node_id": 1,
+          "class_id": 64,
+          "title": "Group Output",
+          "x": 0.5052261962890627,
+          "y": 1.3296710250854495,
+          "inputs": [
+            {
+              "source_node": 2,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 2,
+          "class_id": 28,
+          "title": "Min",
+          "x": -0.8153160400390629,
+          "y": 0.9908092697143558,
+          "inputs": [
+            {
+              "source_node": 3,
+              "source_output": 0
+            },
+            {
+              "source_node": 0,
+              "source_output": 2
+            }
+          ]
+        },
+        {
+          "node_id": 3,
+          "class_id": 29,
+          "title": "Max",
+          "x": -1.7572513427734364,
+          "y": 0.3512086532592753,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 0
+            },
+            {
+              "source_node": 0,
+              "source_output": 1
+            }
+          ]
+        }
+      ],
+      "name": "Clamp",
+      "inputs": [
+        {
+          "title": "value"
+        },
+        {
+          "title": "min"
+        },
+        {
+          "title": "max"
+        }
+      ],
+      "outputs": [
+        {
+          "title": "value"
+        }
+      ],
+      "shown_in_menu": true,
+      "menu_location": [
+        "Ranges"
+      ]
+    },
+    {
+      "nodes": [
+        {
+          "node_id": 0,
+          "class_id": 63,
+          "title": "Group Input",
+          "x": -4.972460470760567,
+          "y": -1.7684730978573064,
+          "inputs": []
+        },
+        {
+          "node_id": 1,
+          "class_id": 43,
+          "title": "Indexed Variable Write",
+          "x": 0.7941146671070776,
+          "y": -1.084713727165671,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 0
+            },
+            {
+              "source_node": 5,
+              "source_output": 0
+            },
+            {
+              "source_node": 8,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 2,
+          "class_id": 1,
+          "title": "Add",
+          "x": -2.5866402300666334,
+          "y": -2.3547413006950833,
+          "inputs": [
+            {
+              "source_node": 4,
+              "source_output": 0
+            },
+            {
+              "source_node": 6,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 3,
+          "class_id": 46,
+          "title": "Integer",
+          "x": -3.453309505687038,
+          "y": -1.2553623872644764,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 2
+            }
+          ]
+        },
+        {
+          "node_id": 4,
+          "class_id": 46,
+          "title": "Integer",
+          "x": -3.456758602366726,
+          "y": -2.6075657564051014,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 1,
+              "value": -1
+            }
+          ]
+        },
+        {
+          "node_id": 5,
+          "class_id": 1,
+          "title": "Add",
+          "x": -1.1180660113166345,
+          "y": -1.9959137860466454,
+          "inputs": [
+            {
+              "source_node": 2,
+              "source_output": 0
+            },
+            {
+              "source_node": 3,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 6,
+          "class_id": 46,
+          "title": "Integer",
+          "x": -3.464187801585476,
+          "y": -1.8322556978113504,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 1
+            }
+          ]
+        },
+        {
+          "node_id": 7,
+          "class_id": 46,
+          "title": "Integer",
+          "x": -3.451789636230468,
+          "y": -0.7332087036132804,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 3
+            }
+          ]
+        },
+        {
+          "node_id": 8,
+          "class_id": 62,
+          "title": "Clamp",
+          "x": -0.383588256835937,
+          "y": -0.6230698654174813,
+          "inputs": [
+            {
+              "source_node": 7,
+              "source_output": 0
+            },
+            {
+              "source_node": 9,
+              "source_output": 0
+            },
+            {
+              "source_node": 10,
+              "source_output": 0
+            }
+          ],
+          "group_id": 3
+        },
+        {
+          "node_id": 9,
+          "class_id": 46,
+          "title": "Integer",
+          "x": -1.4489063720703115,
+          "y": -0.16933852691650397,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 1,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "node_id": 10,
+          "class_id": 46,
+          "title": "Integer",
+          "x": -1.437704467773436,
+          "y": 0.40399020843505795,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 1,
+              "value": 255
+            }
+          ]
+        }
+      ],
+      "name": "Write DMX Channel",
+      "inputs": [
+        {
+          "title": "Universe"
+        },
+        {
+          "title": "Start Address"
+        },
+        {
+          "title": "Address Offset"
+        },
+        {
+          "title": "Value"
+        }
+      ],
+      "outputs": [],
+      "shown_in_menu": true,
+      "menu_location": [
+        "DMX"
+      ]
+    },
+    {
+      "nodes": [
+        {
+          "node_id": 0,
+          "class_id": 63,
+          "title": "Group Input",
+          "x": -5.107927456844552,
+          "y": -1.8102626936519841,
+          "inputs": []
+        },
+        {
+          "node_id": 1,
+          "class_id": 62,
+          "title": "Write DMX",
+          "x": 1.4113936096191386,
+          "y": -1.9695455833435056,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 0
+            },
+            {
+              "source_node": 0,
+              "source_output": 1
+            },
+            {
+              "source_node": 0,
+              "source_output": 2
+            },
+            {
+              "source_node": 2,
+              "source_output": 1
+            }
+          ],
+          "group_id": 4
+        },
+        {
+          "node_id": 2,
+          "class_id": 15,
+          "title": "Short to Bytes",
+          "x": -1.5305854370117191,
+          "y": -0.11664119873046719,
+          "inputs": [
+            {
+              "source_node": 6,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 3,
+          "class_id": 62,
+          "title": "Write DMX",
+          "x": 1.447133764648437,
+          "y": -0.9909137847900382,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 0
+            },
+            {
+              "source_node": 0,
+              "source_output": 1
+            },
+            {
+              "source_node": 4,
+              "source_output": 0
+            },
+            {
+              "source_node": 2,
+              "source_output": 0
+            }
+          ],
+          "group_id": 4
+        },
+        {
+          "node_id": 4,
+          "class_id": 1,
+          "title": "Add",
+          "x": -0.9138813842773432,
+          "y": -0.8342753585815417,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 2
+            },
+            {
+              "source_node": 5,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 5,
+          "class_id": 46,
+          "title": "Integer",
+          "x": -1.8397679565429677,
+          "y": -0.7730068382263182,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 1,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "node_id": 6,
+          "class_id": 62,
+          "title": "Clamp",
+          "x": -2.510924926757811,
+          "y": -0.14778969879150416,
+          "inputs": [
+            {
+              "source_node": 7,
+              "source_output": 0
+            },
+            {
+              "source_node": 8,
+              "source_output": 0
+            },
+            {
+              "source_node": 9,
+              "source_output": 0
+            }
+          ],
+          "group_id": 3
+        },
+        {
+          "node_id": 7,
+          "class_id": 46,
+          "title": "Integer",
+          "x": -3.740629638671874,
+          "y": -0.9196663772583014,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 3
+            }
+          ]
+        },
+        {
+          "node_id": 8,
+          "class_id": 46,
+          "title": "Integer",
+          "x": -3.7343957519531243,
+          "y": -0.29909530181884847,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 1,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "node_id": 9,
+          "class_id": 46,
+          "title": "Integer",
+          "x": -3.7313057861328116,
+          "y": 0.2412943771362297,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 1,
+              "value": 65535
+            }
+          ]
+        }
+      ],
+      "name": "Write DMX Channels (16 Bit, LE)",
+      "inputs": [
+        {
+          "title": "Universe"
+        },
+        {
+          "title": "Start Address"
+        },
+        {
+          "title": "Address Offset"
+        },
+        {
+          "title": "Value"
+        }
+      ],
+      "outputs": [],
+      "shown_in_menu": true,
+      "menu_location": [
+        "DMX"
+      ]
+    },
+    {
+      "nodes": [
+        {
+          "node_id": 0,
+          "class_id": 63,
+          "title": "Group Input",
+          "x": -5.246758230770333,
+          "y": -1.7901655165279609,
+          "inputs": []
+        },
+        {
+          "node_id": 1,
+          "class_id": 62,
+          "title": "Write DMX",
+          "x": -1.5223144653320322,
+          "y": -1.8014913513183592,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 0
+            },
+            {
+              "source_node": 0,
+              "source_output": 1
+            },
+            {
+              "source_node": 0,
+              "source_output": 2
+            },
+            {
+              "source_node": 3,
+              "source_output": 0
+            }
+          ],
+          "group_id": 4
+        },
+        {
+          "node_id": 2,
+          "class_id": 3,
+          "title": "Multiply",
+          "x": -3.7135803222656243,
+          "y": -1.1060255348205565,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 3
+            },
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": 255.0
+            }
+          ]
+        },
+        {
+          "node_id": 3,
+          "class_id": 30,
+          "title": "Round",
+          "x": -2.823135260009765,
+          "y": -1.0645080711364736,
+          "inputs": [
+            {
+              "source_node": 2,
+              "source_output": 0
+            }
+          ]
+        }
+      ],
+      "name": "Write DMX Intensity",
+      "inputs": [
+        {
+          "title": "Universe"
+        },
+        {
+          "title": "Start Address"
+        },
+        {
+          "title": "Address Offset"
+        },
+        {
+          "title": "Value"
+        }
+      ],
+      "outputs": [],
+      "shown_in_menu": true,
+      "menu_location": [
+        "DMX"
+      ]
+    },
+    {
+      "nodes": [
+        {
+          "node_id": 0,
+          "class_id": 63,
+          "title": "Group Input",
+          "x": -5.825221365535958,
+          "y": -1.830165516527961,
+          "inputs": []
+        },
+        {
+          "node_id": 1,
+          "class_id": 62,
+          "title": "Write DMX Intensity",
+          "x": -1.7984759521484355,
+          "y": -1.9611346435546877,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 0
+            },
+            {
+              "source_node": 0,
+              "source_output": 1
+            },
+            {
+              "source_node": 0,
+              "source_output": 2
+            },
+            {
+              "source_node": 3,
+              "source_output": 0
+            }
+          ],
+          "group_id": 6
+        },
+        {
+          "node_id": 2,
+          "class_id": 1,
+          "title": "Add",
+          "x": -3.612008056640624,
+          "y": 0.3501678466796867,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 2
+            },
+            {
+              "source_node": 6,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 3,
+          "class_id": 23,
+          "title": "Split RGB",
+          "x": -4.033120727539062,
+          "y": -0.8436102294921888,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 3
+            }
+          ]
+        },
+        {
+          "node_id": 4,
+          "class_id": 62,
+          "title": "Write DMX Intensity",
+          "x": -1.7944085693359346,
+          "y": -0.9367504882812505,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 0
+            },
+            {
+              "source_node": 0,
+              "source_output": 1
+            },
+            {
+              "source_node": 2,
+              "source_output": 0
+            },
+            {
+              "source_node": 3,
+              "source_output": 1
+            }
+          ],
+          "group_id": 6
+        },
+        {
+          "node_id": 5,
+          "class_id": 62,
+          "title": "Write DMX Intensity",
+          "x": -1.7997796630859346,
+          "y": 0.17816223144531174,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 0
+            },
+            {
+              "source_node": 0,
+              "source_output": 1
+            },
+            {
+              "source_node": 8,
+              "source_output": 0
+            },
+            {
+              "source_node": 3,
+              "source_output": 2
+            }
+          ],
+          "group_id": 6
+        },
+        {
+          "node_id": 6,
+          "class_id": 46,
+          "title": "Integer",
+          "x": -4.293408813476562,
+          "y": 0.7608215332031252,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 1,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "node_id": 7,
+          "class_id": 46,
+          "title": "Integer",
+          "x": -4.28746826171875,
+          "y": 1.5696423339843752,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 1,
+              "value": 2
+            }
+          ]
+        },
+        {
+          "node_id": 8,
+          "class_id": 1,
+          "title": "Add",
+          "x": -3.6060675048828124,
+          "y": 1.1589886474609368,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 2
+            },
+            {
+              "source_node": 7,
+              "source_output": 0
+            }
+          ]
+        }
+      ],
+      "name": "Write DMX RGB",
+      "inputs": [
+        {
+          "title": "universe"
+        },
+        {
+          "title": "start address"
+        },
+        {
+          "title": "address offset"
+        },
+        {
+          "title": "color"
+        }
+      ],
+      "outputs": [],
+      "shown_in_menu": true,
+      "menu_location": [
+        "DMX"
+      ]
+    },
+    {
+      "nodes": [
+        {
+          "node_id": 0,
+          "class_id": 62,
+          "title": "Map Range",
+          "x": -1.976466674804688,
+          "y": -1.2225927536010746,
+          "inputs": [
+            {
+              "source_node": 1,
+              "source_output": 0
+            },
+            {
+              "source_node": 1,
+              "source_output": 1
+            },
+            {
+              "source_node": 1,
+              "source_output": 2
+            },
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": 0.0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": 65535.0
+            }
+          ],
+          "group_id": 2
+        },
+        {
+          "node_id": 1,
+          "class_id": 63,
+          "title": "Group Input",
+          "x": -4.235370727539062,
+          "y": -0.9791567794799803,
+          "inputs": []
+        },
+        {
+          "node_id": 2,
+          "class_id": 64,
+          "title": "Group Output",
+          "x": 1.0658360595703122,
+          "y": -0.3659388992309571,
+          "inputs": [
+            {
+              "source_node": 3,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 3,
+          "class_id": 30,
+          "title": "Round",
+          "x": -0.29411413574218415,
+          "y": -0.45440590209961007,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 0
+            }
+          ]
+        }
+      ],
+      "name": "Map to 16 Bit",
+      "inputs": [
+        {
+          "title": "input"
+        },
+        {
+          "title": "input start"
+        },
+        {
+          "title": "input end"
+        }
+      ],
+      "outputs": [
+        {
+          "title": "16 bit"
+        }
+      ],
+      "shown_in_menu": false,
+      "menu_location": []
+    },
+    {
+      "nodes": [
+        {
+          "node_id": 0,
+          "class_id": 63,
+          "title": "Group Input",
+          "x": -5.235465454101561,
+          "y": -0.9754574844360353,
+          "inputs": []
+        },
+        {
+          "node_id": 1,
+          "class_id": 62,
+          "title": "Map to 16 Bit",
+          "x": -2.041598754882812,
+          "y": -1.0772922210693365,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 2
+            },
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": -265.0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": 265.0
+            }
+          ],
+          "group_id": 8
+        },
+        {
+          "node_id": 2,
+          "class_id": 62,
+          "title": "Write DMX Channels 16 Bit",
+          "x": -0.7553570068359372,
+          "y": -1.8435891403198246,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 0
+            },
+            {
+              "source_node": 0,
+              "source_output": 1
+            },
+            {
+              "source_node": null,
+              "datatype_id": 1,
+              "value": 0
+            },
+            {
+              "source_node": 1,
+              "source_output": 0
+            }
+          ],
+          "group_id": 5
+        },
+        {
+          "node_id": 3,
+          "class_id": 62,
+          "title": "Write DMX Channels 16 Bit",
+          "x": -0.6617794860839847,
+          "y": -0.4235367599487305,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 0
+            },
+            {
+              "source_node": 0,
+              "source_output": 1
+            },
+            {
+              "source_node": null,
+              "datatype_id": 1,
+              "value": 2
+            },
+            {
+              "source_node": 4,
+              "source_output": 0
+            }
+          ],
+          "group_id": 5
+        },
+        {
+          "node_id": 4,
+          "class_id": 62,
+          "title": "Map to 16 Bit",
+          "x": -2.0569801940917953,
+          "y": 0.033796598815917456,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 3
+            },
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": -140.0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": 140.0
+            }
+          ],
+          "group_id": 8
+        },
+        {
+          "node_id": 5,
+          "class_id": 62,
+          "title": "Write DMX RGB",
+          "x": -0.6780291263355913,
+          "y": 1.1751720855712877,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 0
+            },
+            {
+              "source_node": 0,
+              "source_output": 1
+            },
+            {
+              "source_node": null,
+              "datatype_id": 1,
+              "value": 4
+            },
+            {
+              "source_node": 0,
+              "source_output": 4
+            }
+          ],
+          "group_id": 7
+        }
+      ],
+      "name": "Example Moving Light",
+      "inputs": [
+        {
+          "title": "Universe"
+        },
+        {
+          "title": "DMX Address"
+        },
+        {
+          "title": "Pan"
+        },
+        {
+          "title": "Tilt"
+        },
+        {
+          "title": "Color"
+        }
+      ],
+      "outputs": [],
+      "shown_in_menu": true,
+      "menu_location": [
+        "Fixtures"
+      ]
+    },
+    {
+      "nodes": [
+        {
+          "node_id": 0,
+          "class_id": 63,
+          "title": "Group Input",
+          "x": -5.6062753813324475,
+          "y": -2.097085179523614,
+          "inputs": []
+        },
+        {
+          "node_id": 1,
+          "class_id": 64,
+          "title": "Group Output",
+          "x": 0.05758584626405927,
+          "y": -1.9482348305461339,
+          "inputs": [
+            {
+              "source_node": 4,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 2,
+          "class_id": 41,
+          "title": "Counter",
+          "x": -3.677196940385756,
+          "y": -1.1698574322235245,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 1,
+              "value": 0
+            },
+            {
+              "source_node": 0,
+              "source_output": 2
+            }
+          ]
+        },
+        {
+          "node_id": 3,
+          "class_id": 3,
+          "title": "Multiply",
+          "x": -2.0100620742322644,
+          "y": -1.7196560162078987,
+          "inputs": [
+            {
+              "source_node": 2,
+              "source_output": 0
+            },
+            {
+              "source_node": 5,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 4,
+          "class_id": 1,
+          "title": "Add",
+          "x": -0.9384802246093757,
+          "y": -2.3458538818359376,
+          "inputs": [
+            {
+              "source_node": 6,
+              "source_output": 0
+            },
+            {
+              "source_node": 3,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 5,
+          "class_id": 46,
+          "title": "Integer",
+          "x": -3.5096519948835367,
+          "y": -1.8436449836162565,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 1
+            }
+          ]
+        },
+        {
+          "node_id": 6,
+          "class_id": 46,
+          "title": "Integer",
+          "x": -2.5839314793838484,
+          "y": -2.6060713005079266,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 0
+            }
+          ]
+        }
+      ],
+      "name": "Address Generator",
+      "inputs": [
+        {
+          "title": "Start Address"
+        },
+        {
+          "title": "Channel Count"
+        },
+        {
+          "title": "Fixture Count"
+        }
+      ],
+      "outputs": [
+        {
+          "title": "Addresses"
+        }
+      ],
+      "shown_in_menu": true,
+      "menu_location": [
+        "DMX"
+      ]
+    }
+  ]
+}

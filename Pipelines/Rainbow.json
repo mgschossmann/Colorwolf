@@ -1,0 +1,421 @@
+{
+  "variables": [],
+  "steps": [
+    {
+      "nodes": [
+        {
+          "node_id": 0,
+          "class_id": 21,
+          "title": "Color Viewer",
+          "x": 0.10989746093749986,
+          "y": -0.6583569335937502,
+          "inputs": [
+            {
+              "source_node": 1,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 1,
+          "class_id": 62,
+          "title": "Rainbow",
+          "x": -2.379655761718749,
+          "y": -1.0914459228515634,
+          "inputs": [
+            {
+              "source_node": 2,
+              "source_output": 0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": 90.0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": 90.0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 6,
+              "value": true
+            },
+            {
+              "source_node": null,
+              "datatype_id": 1,
+              "value": 10
+            }
+          ],
+          "group_id": 2
+        },
+        {
+          "node_id": 2,
+          "class_id": 71,
+          "title": "Time",
+          "x": -3.576021728515625,
+          "y": -1.085164794921874,
+          "inputs": []
+        }
+      ],
+      "name": "Step 1",
+      "enabled": true,
+      "active_if": {
+        "value": null
+      }
+    }
+  ],
+  "groups": [
+    {
+      "nodes": [
+        {
+          "node_id": 0,
+          "class_id": 51,
+          "title": "Pi",
+          "x": -0.7110812622070313,
+          "y": -1.0686598510742185,
+          "inputs": []
+        },
+        {
+          "node_id": 1,
+          "class_id": 4,
+          "title": "Divide",
+          "x": 0.36956326904296866,
+          "y": -0.7440999145507807,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": 180.0
+            }
+          ]
+        },
+        {
+          "node_id": 2,
+          "class_id": 63,
+          "title": "Group Input",
+          "x": -1.2572921997070319,
+          "y": 0.0407413940429695,
+          "inputs": []
+        },
+        {
+          "node_id": 3,
+          "class_id": 3,
+          "title": "Multiply",
+          "x": 1.959521765136718,
+          "y": -0.23773760986328085,
+          "inputs": [
+            {
+              "source_node": 1,
+              "source_output": 0
+            },
+            {
+              "source_node": 2,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 4,
+          "class_id": 64,
+          "title": "Group Output",
+          "x": 3.3940994018554687,
+          "y": 0.08327679443359415,
+          "inputs": [
+            {
+              "source_node": 3,
+              "source_output": 0
+            }
+          ]
+        }
+      ],
+      "name": "Degrees to Radians",
+      "inputs": [
+        {
+          "title": "degrees"
+        }
+      ],
+      "outputs": [
+        {
+          "title": "radians"
+        }
+      ],
+      "shown_in_menu": false,
+      "menu_location": []
+    },
+    {
+      "nodes": [
+        {
+          "node_id": 0,
+          "class_id": 63,
+          "title": "Group Input",
+          "x": -5.083765869140626,
+          "y": -1.0592849578857435,
+          "inputs": []
+        },
+        {
+          "node_id": 1,
+          "class_id": 64,
+          "title": "Group Output",
+          "x": 4.275279541015623,
+          "y": 0.06178012084961004,
+          "inputs": [
+            {
+              "source_node": 7,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 2,
+          "class_id": 41,
+          "title": "Number Sequence",
+          "x": -2.7050941772460937,
+          "y": 0.3117087707519528,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 1,
+              "value": 0
+            },
+            {
+              "source_node": 0,
+              "source_output": 4
+            }
+          ]
+        },
+        {
+          "node_id": 3,
+          "class_id": 3,
+          "title": "Multiply",
+          "x": -1.5000161987304708,
+          "y": -1.377443786621094,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 0
+            },
+            {
+              "source_node": 0,
+              "source_output": 2
+            }
+          ]
+        },
+        {
+          "node_id": 4,
+          "class_id": 4,
+          "title": "Divide",
+          "x": 0.3244360717773427,
+          "y": 0.08810859680175742,
+          "inputs": [
+            {
+              "source_node": 2,
+              "source_output": 0
+            },
+            {
+              "source_node": 5,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 5,
+          "class_id": 2,
+          "title": "Subtract",
+          "x": -0.8794054809570326,
+          "y": -0.1810066223144533,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 4
+            },
+            {
+              "source_node": 8,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 6,
+          "class_id": 3,
+          "title": "Multiply",
+          "x": 1.5502698120117167,
+          "y": -0.2441323699951159,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 1
+            },
+            {
+              "source_node": 4,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 7,
+          "class_id": 1,
+          "title": "Add",
+          "x": 2.7308913940429687,
+          "y": -0.166780578613281,
+          "inputs": [
+            {
+              "source_node": 3,
+              "source_output": 0
+            },
+            {
+              "source_node": 6,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 8,
+          "class_id": 45,
+          "title": "Boolean",
+          "x": -2.9469137817382816,
+          "y": -0.45427844238281256,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 3
+            }
+          ]
+        }
+      ],
+      "name": "Rotating Angle Generator",
+      "inputs": [
+        {
+          "title": "time"
+        },
+        {
+          "title": "display angle"
+        },
+        {
+          "title": "angle speed"
+        },
+        {
+          "title": "include last angle"
+        },
+        {
+          "title": "length"
+        }
+      ],
+      "outputs": [
+        {
+          "title": "angles"
+        }
+      ],
+      "shown_in_menu": false,
+      "menu_location": []
+    },
+    {
+      "nodes": [
+        {
+          "node_id": 0,
+          "class_id": 63,
+          "title": "Group Input",
+          "x": -4.4408835083007805,
+          "y": -1.3767906494140623,
+          "inputs": []
+        },
+        {
+          "node_id": 1,
+          "class_id": 64,
+          "title": "Group Output",
+          "x": 0.5127639526367185,
+          "y": -0.3256999511718748,
+          "inputs": [
+            {
+              "source_node": 2,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 2,
+          "class_id": 39,
+          "title": "Combine HSV",
+          "x": -0.7633664184570321,
+          "y": -0.7899205322265619,
+          "inputs": [
+            {
+              "source_node": 3,
+              "source_output": 0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": 1.0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": 1.0
+            }
+          ]
+        },
+        {
+          "node_id": 3,
+          "class_id": 62,
+          "title": "Rotating Angle Generator",
+          "x": -2.8977426391601577,
+          "y": -1.3801521606445313,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 0
+            },
+            {
+              "source_node": 0,
+              "source_output": 1
+            },
+            {
+              "source_node": 0,
+              "source_output": 2
+            },
+            {
+              "source_node": 0,
+              "source_output": 3
+            },
+            {
+              "source_node": 0,
+              "source_output": 4
+            }
+          ],
+          "group_id": 1
+        }
+      ],
+      "name": "Rainbow",
+      "inputs": [
+        {
+          "title": "time"
+        },
+        {
+          "title": "display angle"
+        },
+        {
+          "title": "angle speed"
+        },
+        {
+          "title": "include last angle"
+        },
+        {
+          "title": "length"
+        }
+      ],
+      "outputs": [
+        {
+          "title": "rainbow"
+        }
+      ],
+      "shown_in_menu": false,
+      "menu_location": []
+    }
+  ]
+}

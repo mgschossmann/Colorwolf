@@ -1,0 +1,701 @@
+{
+  "variables": [],
+  "steps": [
+    {
+      "nodes": [
+        {
+          "node_id": 0,
+          "class_id": 69,
+          "title": "Random",
+          "x": -1.9037548828124997,
+          "y": -0.6676010131835941,
+          "inputs": [
+            {
+              "source_node": 6,
+              "source_output": 0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 1,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "node_id": 1,
+          "class_id": 69,
+          "title": "Random",
+          "x": -2.16676112095642,
+          "y": 0.36635949052429173,
+          "inputs": [
+            {
+              "source_node": 2,
+              "source_output": 0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 1,
+              "value": 10
+            }
+          ]
+        },
+        {
+          "node_id": 2,
+          "class_id": 1,
+          "title": "Add",
+          "x": -3.173983254591348,
+          "y": 0.06387864809907584,
+          "inputs": [
+            {
+              "source_node": 6,
+              "source_output": 0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": 55555.0
+            }
+          ]
+        },
+        {
+          "node_id": 3,
+          "class_id": 25,
+          "title": "Greater Than",
+          "x": -1.2026368369659215,
+          "y": 1.0757344108935705,
+          "inputs": [
+            {
+              "source_node": 1,
+              "source_output": 0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": 0.9
+            }
+          ]
+        },
+        {
+          "node_id": 4,
+          "class_id": 3,
+          "title": "Multiply",
+          "x": 0.18238194871675706,
+          "y": 0.8875400007144323,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 0
+            },
+            {
+              "source_node": 3,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 5,
+          "class_id": 71,
+          "title": "Time",
+          "x": -5.192688912048339,
+          "y": -0.8011347768402102,
+          "inputs": []
+        },
+        {
+          "node_id": 6,
+          "class_id": 3,
+          "title": "Multiply",
+          "x": -4.412280953063964,
+          "y": -0.9771651265716548,
+          "inputs": [
+            {
+              "source_node": 5,
+              "source_output": 0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": 30.0
+            }
+          ]
+        },
+        {
+          "node_id": 7,
+          "class_id": 21,
+          "title": "Color Viewer",
+          "x": 3.614341544494631,
+          "y": -0.12335270286560096,
+          "inputs": [
+            {
+              "source_node": 8,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 8,
+          "class_id": 62,
+          "title": "Slope Limiter",
+          "x": 1.4613704015855702,
+          "y": 0.32582036432580264,
+          "inputs": [
+            {
+              "source_node": 4,
+              "source_output": 0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": 30.0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": -8.0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 9
+            }
+          ],
+          "group_id": 2
+        }
+      ],
+      "name": "Step 1",
+      "enabled": true,
+      "active_if": {
+        "value": null
+      }
+    }
+  ],
+  "groups": [
+    {
+      "nodes": [
+        {
+          "node_id": 0,
+          "class_id": 71,
+          "title": "Time",
+          "x": -2.6646799377441415,
+          "y": -1.7501717193603517,
+          "inputs": []
+        },
+        {
+          "node_id": 1,
+          "class_id": 73,
+          "title": "Storage",
+          "x": -1.6589673461914067,
+          "y": -1.2816048484802245,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 2,
+          "class_id": 2,
+          "title": "Subtract",
+          "x": -0.34457474365234564,
+          "y": -1.7331430946350097,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 0
+            },
+            {
+              "source_node": 1,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 3,
+          "class_id": 64,
+          "title": "Group Output",
+          "x": 1.12589267578125,
+          "y": -1.375029778289795,
+          "inputs": [
+            {
+              "source_node": 2,
+              "source_output": 0
+            }
+          ]
+        }
+      ],
+      "name": "Time Difference",
+      "inputs": [],
+      "outputs": [
+        {
+          "title": "difference"
+        }
+      ],
+      "shown_in_menu": true,
+      "menu_location": [
+        "Util"
+      ]
+    },
+    {
+      "nodes": [
+        {
+          "node_id": 0,
+          "class_id": 83,
+          "title": "Int To Event",
+          "x": 1.8243423633012767,
+          "y": -1.0584664241715531,
+          "inputs": [
+            {
+              "source_node": 1,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 1,
+          "class_id": 25,
+          "title": "Greater Than",
+          "x": 0.5400599835405338,
+          "y": -1.3730298888321983,
+          "inputs": [
+            {
+              "source_node": 3,
+              "source_output": 0
+            },
+            {
+              "source_node": 2,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 2,
+          "class_id": 46,
+          "title": "Integer",
+          "x": -0.5040065804853455,
+          "y": -1.078883884346114,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 1,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "node_id": 3,
+          "class_id": 2,
+          "title": "Subtract",
+          "x": -0.6219908193836989,
+          "y": -2.1168714148166803,
+          "inputs": [
+            {
+              "source_node": 5,
+              "source_output": 0
+            },
+            {
+              "source_node": 4,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 4,
+          "class_id": 73,
+          "title": "Storage",
+          "x": -1.5753346713213348,
+          "y": -1.741052692212935,
+          "inputs": [
+            {
+              "source_node": 5,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 5,
+          "class_id": 72,
+          "title": "Ticknumber",
+          "x": -2.8448632812500003,
+          "y": -1.9962103271484377,
+          "inputs": []
+        },
+        {
+          "node_id": 6,
+          "class_id": 64,
+          "title": "Group Output",
+          "x": 3.5031758899126038,
+          "y": -0.8645143772050004,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 0
+            }
+          ]
+        }
+      ],
+      "name": "Step Pause Detector",
+      "inputs": [],
+      "outputs": [
+        {
+          "title": "was paused"
+        }
+      ],
+      "shown_in_menu": true,
+      "menu_location": [
+        "Util"
+      ]
+    },
+    {
+      "nodes": [
+        {
+          "node_id": 0,
+          "class_id": 73,
+          "title": "Storage",
+          "x": 0.9454273376464819,
+          "y": -0.3083499755859376,
+          "inputs": [
+            {
+              "source_node": 17,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 1,
+          "class_id": 63,
+          "title": "Group Input",
+          "x": -7.9493867289233435,
+          "y": -0.8360927762404988,
+          "inputs": []
+        },
+        {
+          "node_id": 2,
+          "class_id": 64,
+          "title": "Group Output",
+          "x": 2.3342924092602484,
+          "y": -0.4870962857619827,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 3,
+          "class_id": 2,
+          "title": "Subtract",
+          "x": -1.1416154062915087,
+          "y": -0.07264419988551696,
+          "inputs": [
+            {
+              "source_node": 1,
+              "source_output": 0
+            },
+            {
+              "source_node": 0,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 4,
+          "class_id": 3,
+          "title": "Multiply",
+          "x": -2.1007630289721733,
+          "y": 0.0999433428390919,
+          "inputs": [
+            {
+              "source_node": 1,
+              "source_output": 1
+            },
+            {
+              "source_node": 21,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 5,
+          "class_id": 3,
+          "title": "Multiply",
+          "x": -2.111736368815923,
+          "y": 0.8006025759323543,
+          "inputs": [
+            {
+              "source_node": 1,
+              "source_output": 2
+            },
+            {
+              "source_node": 21,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 6,
+          "class_id": 84,
+          "title": "Global Reset",
+          "x": -6.764955515544438,
+          "y": 2.517592495976298,
+          "inputs": []
+        },
+        {
+          "node_id": 7,
+          "class_id": 1,
+          "title": "Add",
+          "x": -4.01717539469483,
+          "y": 2.172946652470438,
+          "inputs": [
+            {
+              "source_node": 10,
+              "source_output": 0
+            },
+            {
+              "source_node": 9,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 8,
+          "class_id": 62,
+          "title": "Step Pause Detector",
+          "x": -6.963149637858891,
+          "y": 1.9765657320602825,
+          "inputs": [],
+          "group_id": 1
+        },
+        {
+          "node_id": 9,
+          "class_id": 81,
+          "title": "Event To Int",
+          "x": -5.335500803630376,
+          "y": 2.5677862825973916,
+          "inputs": [
+            {
+              "source_node": 6,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 10,
+          "class_id": 81,
+          "title": "Event To Int",
+          "x": -5.332199686687016,
+          "y": 1.9748158236130164,
+          "inputs": [
+            {
+              "source_node": 8,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 11,
+          "class_id": 81,
+          "title": "Event To Int",
+          "x": -5.348694376628422,
+          "y": 1.3950321932419225,
+          "inputs": [
+            {
+              "source_node": 1,
+              "source_output": 3
+            }
+          ]
+        },
+        {
+          "node_id": 12,
+          "class_id": 1,
+          "title": "Add",
+          "x": -3.1400577799487372,
+          "y": 1.7662628450973905,
+          "inputs": [
+            {
+              "source_node": 11,
+              "source_output": 0
+            },
+            {
+              "source_node": 7,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 13,
+          "class_id": 28,
+          "title": "Min",
+          "x": -0.10726399404570053,
+          "y": 0.5971964986259413,
+          "inputs": [
+            {
+              "source_node": 3,
+              "source_output": 0
+            },
+            {
+              "source_node": 4,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 14,
+          "class_id": 29,
+          "title": "Max",
+          "x": 0.6236500562472695,
+          "y": 1.1094877187187144,
+          "inputs": [
+            {
+              "source_node": 13,
+              "source_output": 0
+            },
+            {
+              "source_node": 5,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 15,
+          "class_id": 25,
+          "title": "Greater Than",
+          "x": -1.8128700609402308,
+          "y": 2.20334704489059,
+          "inputs": [
+            {
+              "source_node": 12,
+              "source_output": 0
+            },
+            {
+              "source_node": 16,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 16,
+          "class_id": 46,
+          "title": "Integer",
+          "x": -2.5627601976589816,
+          "y": 2.7557780751640264,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 1,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "node_id": 17,
+          "class_id": 33,
+          "title": "Choice",
+          "x": 3.3247895582003935,
+          "y": 1.5967310063774063,
+          "inputs": [
+            {
+              "source_node": 15,
+              "source_output": 0
+            },
+            {
+              "source_node": 20,
+              "source_output": 0
+            },
+            {
+              "source_node": 1,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 18,
+          "class_id": 1,
+          "title": "Add",
+          "x": 1.5484136279942993,
+          "y": 1.2469172672255193,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 0
+            },
+            {
+              "source_node": 14,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 19,
+          "class_id": 26,
+          "title": "Less Than",
+          "x": 0.6443725585937496,
+          "y": 2.492627563476562,
+          "inputs": [
+            {
+              "source_node": 1,
+              "source_output": 1
+            },
+            {
+              "source_node": 1,
+              "source_output": 2
+            }
+          ]
+        },
+        {
+          "node_id": 20,
+          "class_id": 33,
+          "title": "Choice",
+          "x": 2.278612800387892,
+          "y": 2.4259192387992803,
+          "inputs": [
+            {
+              "source_node": 19,
+              "source_output": 0
+            },
+            {
+              "source_node": 18,
+              "source_output": 0
+            },
+            {
+              "source_node": 0,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 21,
+          "class_id": 62,
+          "title": "Time Difference",
+          "x": -3.591225166320802,
+          "y": 0.7663896804809553,
+          "inputs": [],
+          "group_id": 0
+        }
+      ],
+      "name": "Slope Limiter",
+      "inputs": [
+        {
+          "title": "input"
+        },
+        {
+          "title": "max slope"
+        },
+        {
+          "title": "min slope"
+        },
+        {
+          "title": "instant reset"
+        }
+      ],
+      "outputs": [
+        {
+          "title": "value"
+        }
+      ],
+      "shown_in_menu": true,
+      "menu_location": [
+        "Smoothing"
+      ]
+    }
+  ]
+}

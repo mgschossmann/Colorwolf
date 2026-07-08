@@ -1,0 +1,2 @@
+class FileReadingException(Exception):
+    pass

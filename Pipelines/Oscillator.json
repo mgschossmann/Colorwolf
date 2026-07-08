@@ -1,0 +1,455 @@
+{
+  "variables": [],
+  "steps": [
+    {
+      "nodes": [
+        {
+          "node_id": 0,
+          "class_id": 73,
+          "title": "Storage",
+          "x": -2.9956512451171875,
+          "y": -2.147490844726563,
+          "inputs": [
+            {
+              "source_node": 16,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 1,
+          "class_id": 73,
+          "title": "Storage",
+          "x": -2.9963598278198242,
+          "y": -2.6685361750183105,
+          "inputs": [
+            {
+              "source_node": 14,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 2,
+          "class_id": 33,
+          "title": "Choice",
+          "x": -5.31830901382065,
+          "y": -3.172524665393831,
+          "inputs": [
+            {
+              "source_node": 8,
+              "source_output": 0
+            },
+            {
+              "source_node": 4,
+              "source_output": 0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": 0.0
+            }
+          ]
+        },
+        {
+          "node_id": 3,
+          "class_id": 33,
+          "title": "Choice",
+          "x": -5.302380669094088,
+          "y": -2.094177497425081,
+          "inputs": [
+            {
+              "source_node": 8,
+              "source_output": 0
+            },
+            {
+              "source_node": 7,
+              "source_output": 0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": 1.0
+            }
+          ]
+        },
+        {
+          "node_id": 4,
+          "class_id": 2,
+          "title": "Subtract",
+          "x": -6.977312614894867,
+          "y": -3.2282033763313303,
+          "inputs": [
+            {
+              "source_node": 1,
+              "source_output": 0
+            },
+            {
+              "source_node": 5,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 5,
+          "class_id": 3,
+          "title": "Multiply",
+          "x": -8.098461601711273,
+          "y": -3.261321448841096,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": 0.2
+            }
+          ]
+        },
+        {
+          "node_id": 6,
+          "class_id": 3,
+          "title": "Multiply",
+          "x": -8.144689629055025,
+          "y": -1.9219118724250808,
+          "inputs": [
+            {
+              "source_node": 1,
+              "source_output": 0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": -0.2
+            }
+          ]
+        },
+        {
+          "node_id": 7,
+          "class_id": 2,
+          "title": "Subtract",
+          "x": -7.032548820949555,
+          "y": -1.8920998607063306,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 0
+            },
+            {
+              "source_node": 6,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 8,
+          "class_id": 45,
+          "title": "Boolean",
+          "x": -6.939762810207368,
+          "y": -4.421903663196565,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 6,
+              "value": false
+            }
+          ]
+        },
+        {
+          "node_id": 9,
+          "class_id": 20,
+          "title": "Number Viewer",
+          "x": -1.4062639088401818,
+          "y": -2.63425659898758,
+          "inputs": [
+            {
+              "source_node": 1,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 10,
+          "class_id": 20,
+          "title": "Number Viewer",
+          "x": -1.4045476307640135,
+          "y": -1.972858954944611,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 11,
+          "class_id": 21,
+          "title": "Color Viewer",
+          "x": 2.454826966825822,
+          "y": -3.0101227243569326,
+          "inputs": [
+            {
+              "source_node": 19,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 12,
+          "class_id": 21,
+          "title": "Color Viewer",
+          "x": 2.4048527395668025,
+          "y": -1.9552535787481429,
+          "inputs": [
+            {
+              "source_node": 20,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 13,
+          "class_id": 29,
+          "title": "Max",
+          "x": -0.03900349814987081,
+          "y": -0.0473614863777172,
+          "inputs": [
+            {
+              "source_node": 15,
+              "source_output": 0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": 1.0
+            }
+          ]
+        },
+        {
+          "node_id": 14,
+          "class_id": 4,
+          "title": "Divide",
+          "x": 2.2350666007270794,
+          "y": -0.36698151201248175,
+          "inputs": [
+            {
+              "source_node": 2,
+              "source_output": 0
+            },
+            {
+              "source_node": 13,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 15,
+          "class_id": 29,
+          "title": "Max",
+          "x": -0.7989254952201836,
+          "y": -0.01717932695388935,
+          "inputs": [
+            {
+              "source_node": 17,
+              "source_output": 0
+            },
+            {
+              "source_node": 18,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 16,
+          "class_id": 4,
+          "title": "Divide",
+          "x": 2.284559490131376,
+          "y": 0.5681336613273604,
+          "inputs": [
+            {
+              "source_node": 3,
+              "source_output": 0
+            },
+            {
+              "source_node": 13,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 17,
+          "class_id": 55,
+          "title": "Logarithm",
+          "x": -1.8956944924125674,
+          "y": -0.6489590510749821,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": 1.1
+            },
+            {
+              "source_node": 22,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 18,
+          "class_id": 55,
+          "title": "Logarithm",
+          "x": -1.8872205361137393,
+          "y": 0.2557750034904469,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": 1.1
+            },
+            {
+              "source_node": 21,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 19,
+          "class_id": 62,
+          "title": "+1/2",
+          "x": 0.7985971854079761,
+          "y": -2.6923562317758436,
+          "inputs": [
+            {
+              "source_node": 1,
+              "source_output": 0
+            }
+          ],
+          "group_id": 0
+        },
+        {
+          "node_id": 20,
+          "class_id": 62,
+          "title": "+1/2",
+          "x": 0.8063239754165208,
+          "y": -2.0888318599038955,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 0
+            }
+          ],
+          "group_id": 0
+        },
+        {
+          "node_id": 21,
+          "class_id": 70,
+          "title": "Absolute",
+          "x": -3.830553068245171,
+          "y": 0.32869390554711586,
+          "inputs": [
+            {
+              "source_node": 3,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 22,
+          "class_id": 70,
+          "title": "Absolute",
+          "x": -3.823850187385796,
+          "y": -0.6629236481638214,
+          "inputs": [
+            {
+              "source_node": 2,
+              "source_output": 0
+            }
+          ]
+        }
+      ],
+      "name": "Step 1",
+      "enabled": true,
+      "active_if": {
+        "value": null
+      }
+    }
+  ],
+  "groups": [
+    {
+      "nodes": [
+        {
+          "node_id": 0,
+          "class_id": 63,
+          "title": "Group Input",
+          "x": -2.4703574952973733,
+          "y": 0.7210058251358489,
+          "inputs": []
+        },
+        {
+          "node_id": 1,
+          "class_id": 64,
+          "title": "Group Output",
+          "x": 0.860576814426425,
+          "y": 0.8898327163595323,
+          "inputs": [
+            {
+              "source_node": 3,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 2,
+          "class_id": 1,
+          "title": "Add",
+          "x": -1.057590004609724,
+          "y": 0.4350910736745959,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": 1.0
+            }
+          ]
+        },
+        {
+          "node_id": 3,
+          "class_id": 4,
+          "title": "Divide",
+          "x": -0.0955585441910225,
+          "y": 0.7600904167074323,
+          "inputs": [
+            {
+              "source_node": 2,
+              "source_output": 0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": 2.0
+            }
+          ]
+        }
+      ],
+      "name": "+1/2",
+      "inputs": [
+        {
+          "title": "input #1"
+        }
+      ],
+      "outputs": [
+        {
+          "title": "output #1"
+        }
+      ],
+      "shown_in_menu": false,
+      "menu_location": []
+    }
+  ]
+}

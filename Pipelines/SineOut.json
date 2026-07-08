@@ -1,0 +1,252 @@
+{
+  "variables": [],
+  "steps": [
+    {
+      "nodes": [
+        {
+          "node_id": 0,
+          "class_id": 74,
+          "title": "Reverse",
+          "x": -2.624865722656251,
+          "y": -0.828802795410156,
+          "inputs": [
+            {
+              "source_node": 3,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 1,
+          "class_id": 41,
+          "title": "Number Sequence",
+          "x": -5.985712890625002,
+          "y": -0.9035980224609368,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 1,
+              "value": 0
+            },
+            {
+              "source_node": 4,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 2,
+          "class_id": 65,
+          "title": "Concatenate",
+          "x": -0.96368408203125,
+          "y": -0.2098486328125002,
+          "inputs": [
+            {
+              "source_node": 5,
+              "source_output": 0
+            },
+            {
+              "source_node": 0,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 3,
+          "class_id": 4,
+          "title": "Divide",
+          "x": -3.7822998046875003,
+          "y": -0.633285217285156,
+          "inputs": [
+            {
+              "source_node": 1,
+              "source_output": 0
+            },
+            {
+              "source_node": 4,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 4,
+          "class_id": 46,
+          "title": "Integer",
+          "x": -6.866212158203125,
+          "y": 0.23574157714843658,
+          "inputs": [
+            {
+              "source_node": null,
+              "datatype_id": 1,
+              "value": 5
+            }
+          ]
+        },
+        {
+          "node_id": 5,
+          "class_id": 65,
+          "title": "Concatenate",
+          "x": -2.702564697265627,
+          "y": -0.12104248046875021,
+          "inputs": [
+            {
+              "source_node": 3,
+              "source_output": 0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": 1.0
+            }
+          ]
+        },
+        {
+          "node_id": 6,
+          "class_id": 1,
+          "title": "Add",
+          "x": 0.5961379107306977,
+          "y": -0.5217778553682217,
+          "inputs": [
+            {
+              "source_node": 7,
+              "source_output": 0
+            },
+            {
+              "source_node": 2,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 7,
+          "class_id": 71,
+          "title": "Time",
+          "x": -2.4480515423943023,
+          "y": -1.64646001479205,
+          "inputs": []
+        },
+        {
+          "node_id": 8,
+          "class_id": 21,
+          "title": "Color Viewer",
+          "x": 4.721031109766977,
+          "y": 0.48549111864558503,
+          "inputs": [
+            {
+              "source_node": 9,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 9,
+          "class_id": 62,
+          "title": "Sine Intensity",
+          "x": 2.275521024816179,
+          "y": 0.29300016515395155,
+          "inputs": [
+            {
+              "source_node": 6,
+              "source_output": 0
+            }
+          ],
+          "group_id": 0
+        }
+      ],
+      "name": "Step 1",
+      "enabled": true,
+      "active_if": {
+        "value": null
+      }
+    }
+  ],
+  "groups": [
+    {
+      "nodes": [
+        {
+          "node_id": 0,
+          "class_id": 63,
+          "title": "Group Input",
+          "x": -2.217093505859375,
+          "y": 0.3550424194335937,
+          "inputs": []
+        },
+        {
+          "node_id": 1,
+          "class_id": 64,
+          "title": "Group Output",
+          "x": 2.9082714843750006,
+          "y": 1.017700805664063,
+          "inputs": [
+            {
+              "source_node": 4,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 2,
+          "class_id": 1,
+          "title": "Add",
+          "x": 0.49520263671875053,
+          "y": 0.23766906738281302,
+          "inputs": [
+            {
+              "source_node": 3,
+              "source_output": 0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": 1.0
+            }
+          ]
+        },
+        {
+          "node_id": 3,
+          "class_id": 5,
+          "title": "Sine",
+          "x": -0.6800366210937501,
+          "y": 0.29285278320312536,
+          "inputs": [
+            {
+              "source_node": 0,
+              "source_output": 0
+            }
+          ]
+        },
+        {
+          "node_id": 4,
+          "class_id": 3,
+          "title": "Multiply",
+          "x": 1.8171215820312492,
+          "y": 0.6250497436523439,
+          "inputs": [
+            {
+              "source_node": 2,
+              "source_output": 0
+            },
+            {
+              "source_node": null,
+              "datatype_id": 2,
+              "value": 0.5
+            }
+          ]
+        }
+      ],
+      "name": "Sine Intensity",
+      "inputs": [
+        {
+          "title": "x"
+        }
+      ],
+      "outputs": [
+        {
+          "title": "(sin(x)+1)/2"
+        }
+      ],
+      "shown_in_menu": false,
+      "menu_location": []
+    }
+  ]
+}
