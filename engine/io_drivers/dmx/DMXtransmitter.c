@@ -91,7 +91,7 @@ int sendData(struct transmitterContext* trC, unsigned char startCode, unsigned c
         return 1;
     }
 
-    static unsigned char bufNull[1] = "\0";
+    static unsigned char bufNull[1] = {0};
 
     clock_gettime(CLOCK_MONOTONIC, &ts1);
 
