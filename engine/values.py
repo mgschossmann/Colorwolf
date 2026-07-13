@@ -154,11 +154,11 @@ class BaseValue(model.values.BaseValue):
         cls._casts_from = {}
         cls._nsvm_casts_from = {}
         if cls.supports_live:
-            cls.wbundle = partial(WorkingValueBundle, cls)
-            cls.cbundle = partial(ConstantValueBundle, cls)
-            cls.vbundle = partial(VariableValueBundle, cls)
-            cls.sbundle = partial(StorageValueBundle, cls)
-            cls.fbundle = partial(FeedbackValueBundle, cls)
+            cls.wbundle = staticmethod(partial(WorkingValueBundle, cls))
+            cls.cbundle = staticmethod(partial(ConstantValueBundle, cls))
+            cls.vbundle = staticmethod(partial(VariableValueBundle, cls))
+            cls.sbundle = staticmethod(partial(StorageValueBundle, cls))
+            cls.fbundle = staticmethod(partial(FeedbackValueBundle, cls))
 
     @classmethod
     def can_cast_from(cls, other_datatype):
