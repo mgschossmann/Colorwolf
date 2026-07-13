@@ -8,10 +8,15 @@ Colorwolf only runs on Linux. It is compatible with Wayland and X11.
 ## Installation
 
 
-1. Installation of dependencies (tested on a live Debian 12 system)
+1. Installation of dependencies
+    ```
+    # Debian and Ubuntu (tested on a live Debian 12 system)
+    sudo apt install git gcc libc6-dev make libftdi1-dev libpython3-dev python3-evdev python3-gi-cairo python3-jack-client python3-numpy
+    ```
 
     ```
-    sudo apt install git build-essential libftdi-dev libpython3-dev python3-evdev python3-gi-cairo python3-jack-client python3-numpy
+    # Fedora (tested on a live Fedora 44 system)
+    sudo dnf install git gcc glibc-devel make libftdi-devel python3-devel python3-evdev python3-gobject python3-cairo python-jack-client python3-numpy
     ```
 
 2. Download of Colorwolf
