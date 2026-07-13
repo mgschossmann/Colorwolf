@@ -2,7 +2,7 @@
 
 #include <stdlib.h>
 #include <stdio.h>
-#include <ftdi.h>
+#include <libftdi1/ftdi.h>
 #include <unistd.h>
 #include <string.h>
 #include <time.h>
