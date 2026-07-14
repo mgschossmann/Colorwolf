@@ -109,9 +109,10 @@ class MainLoop():
             error_this_time = True
 
         if self.feedback_queue is not None:
-            compilation_feedback = self.pipeline.collect_compilation_feedback()
-            if compilation_feedback is not None:
-                self.feedback_queue.put(("compilation_feedback", compilation_feedback))
+            if self.backend == "nsvm":
+                compilation_feedback = self.pipeline.collect_compilation_feedback()
+                if compilation_feedback is not None:
+                    self.feedback_queue.put(("compilation_feedback", compilation_feedback))
 
         time_before_initialization = time.perf_counter_ns()
 
@@ -171,8 +172,9 @@ class MainLoop():
         time_measurements = (time_before_initialization, time_after_initialization, time_after_execution, time_after_output)
 
         if self.feedback_queue is not None:
-            feedback_buffers = self.pipeline.collect_feedback_buffers()
-            self.feedback_queue.put(("execution_feedback", feedback_buffers, time_measurements))
+            if self.backend == "nsvm":
+                feedback_buffers = self.pipeline.collect_feedback_buffers()
+                self.feedback_queue.put(("execution_feedback", feedback_buffers, time_measurements))
 
         self.timing_statistics.provide_measurements(*time_measurements)
 
