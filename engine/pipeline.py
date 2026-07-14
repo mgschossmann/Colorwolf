@@ -190,20 +190,21 @@ class Pipeline(model.Pipeline, ReplayedObject):
     def detect_output_changes_nsvm(self, set_all_changed=False):
         for variable in self.variables:
             output_changed = True
-            if variable.last_datatype_id == variable.datatype_id:
-                if variable.last_length == variable.length:
-                    if self.last_variable_buffers is not None:
-                        output_changed = False
-                        for value, last_value in zip(variable.abstract_vbundle.values, variable.last_abstract_vbundle.values):
-                            first = self.variable_buffers
-                            second = self.last_variable_buffers
-                            first_idx = value.allocation_number
-                            second_idx = last_value.allocation_number
-                            datatype = value.nsvm_datatype
-                            length = value.length
-                            if not nsvm.compare_arrays(datatype, first, second, first_idx, second_idx, length):
-                                output_changed = True
-                                break
+            if variable.output_path != "":
+                if variable.last_datatype_id == variable.datatype_id:
+                    if variable.last_length == variable.length:
+                        if self.last_variable_buffers is not None:
+                            output_changed = False
+                            for value, last_value in zip(variable.abstract_vbundle.values, variable.last_abstract_vbundle.values):
+                                first = self.variable_buffers
+                                second = self.last_variable_buffers
+                                first_idx = value.allocation_number
+                                second_idx = last_value.allocation_number
+                                datatype = value.nsvm_datatype
+                                length = value.length
+                                if not nsvm.compare_arrays(datatype, first, second, first_idx, second_idx, length):
+                                    output_changed = True
+                                    break
 
             variable.output_changed = set_all_changed or output_changed
             variable.last_datatype_id = variable.datatype_id
