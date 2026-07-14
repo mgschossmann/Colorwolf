@@ -65,9 +65,10 @@ class Variable(model.Variable, ReplayedObject):
 
     def reset_event_counter(self):
         if self.datatype == values.Event:
+            changed = False
             for value in self.initial_values:
-                value.reset_counter()
-            self.initial_values_changed = True
+                changed = value.reset_counter() or changed
+            self.initial_values_changed = changed
 
     def dispatch_osc_message(self, message):
         if self.datatype == values.Event:

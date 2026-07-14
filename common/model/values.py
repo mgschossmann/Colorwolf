@@ -268,7 +268,10 @@ class Event(BaseValue):
         self.count += num_steps
 
     def reset_counter(self, new_value=0):
-        self.count = new_value
+        if self.count != new_value:
+            self.count = new_value
+            return True
+        return False
 
     def clone(self):
         return self.__class__(self.count)
