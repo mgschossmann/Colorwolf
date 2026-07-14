@@ -328,6 +328,9 @@ class Pipeline(model.Pipeline, ReplayedObject):
                             variable.dispatch_osc_message(message)
 
     def dispatch_evdev_inputs(self, devices):
+        if len(devices) == 0:
+            return
+
         # collect key and axis states:
         states = {}
         for device in devices:
