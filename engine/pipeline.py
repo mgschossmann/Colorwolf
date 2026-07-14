@@ -117,10 +117,6 @@ class Pipeline(model.Pipeline, ReplayedObject):
 
         nsvm.execute_pipeline(pipeline_information)
 
-        for variable in self.variables:
-            if variable.output_path.startswith("/"):
-                variable.load_from_nsvm(self.variable_buffers)
-
     def invalidate_nsvm_step_information(self):
         self.nsvm_step_information_valid = False
 
@@ -383,6 +379,7 @@ class Pipeline(model.Pipeline, ReplayedObject):
         messages = []
         for variable in self.variables:
             if variable.output_changed:
+                variable.load_from_nsvm(self.variable_buffers)
                 if variable.output_path.startswith("/"):
                     if variable.output_path.endswith("*"):
                         for index in range(variable.length):
