@@ -7,7 +7,6 @@ from common import util
 from common import settings
 from engine import values
 from engine.variable import Variable
-from engine.timerfd import createTimerfd
 from common.model.values import DatatypeId
 from engine.model import Model
 from common.timing_statistics import TimingStatistics
@@ -19,11 +18,8 @@ class MainLoop():
         self.backend = backend
         self.frequency = frequency
         self.timing_analysis_refresh_interval = int(frequency * settings.timing_analysis_refresh_interval)
-        self.timerfd = createTimerfd(self.frequency)
         self.sel = selectors.DefaultSelector()
         self.feedback_queue = None
-
-        self.sel.register(self.timerfd, selectors.EVENT_READ, self.on_timerfd)
 
         self.ticknumber = 0
         self.programm_running = False
@@ -62,17 +58,25 @@ class MainLoop():
         if self.print_timings:
             print("\n\n\n\n")
 
+        frame_target_time = time.monotonic()
         try:
             while self.programm_running:
                 with util.PrintException("Uncatched error in main loop:"):
-                    events = self.sel.select()
+                    events = self.sel.select(frame_target_time - time.monotonic())
                     for key, mask in events:
                         key.data(key.fileobj, mask)
+                    monotonic_time = time.monotonic()
+                    if monotonic_time >= frame_target_time:
+                        if monotonic_time >= frame_target_time + 1 / self.frequency:
+                            num_frames = int((monotonic_time - frame_target_time) * self.frequency)
+                            print(f"Skipped computation of {num_frames} frames")
+                            frame_target_time += num_frames / self.frequency
+                        self.compute_frame()
+                        frame_target_time += 1 / self.frequency
 
         except KeyboardInterrupt:
             print("\b\bExiting...")
         finally:
-            os.close(self.timerfd)
             self.io_setup.deinitialize()
             self.sel.close()
 
@@ -80,10 +84,6 @@ class MainLoop():
         self.feedback_queue = queue
         self.pipeline.reset_cached_compilation_feedback()
         self.pipeline.invalidate_all_compilation_feedback()
-
-    def on_timerfd(self, fd, mask):
-        os.read(self.timerfd, 8)
-        self.compute_frame()
 
     def compute_frame(self):
         self.ticknumber += 1
@@ -218,10 +218,6 @@ class MainLoop():
     def set_frequency(self, frequency):
         self.frequency = frequency
         self.timing_analysis_refresh_interval = int(frequency * settings.timing_analysis_refresh_interval)
-        self.sel.unregister(self.timerfd)
-        os.close(self.timerfd)
-        self.timerfd = createTimerfd(self.frequency)
-        self.sel.register(self.timerfd, selectors.EVENT_READ, self.on_timerfd)
 
     def set_backend(self, backend):
         assert backend in "python", "nsvm"
