@@ -22,6 +22,11 @@ int sendData(struct transmitterContext* trC, unsigned char startCode, unsigned c
 struct transmitterContext* initInterface(void)
 {
     struct transmitterContext* trC = (struct transmitterContext*)malloc(sizeof(struct transmitterContext));
+    if (!trC) {
+        fprintf(stderr, "malloc failed\n");
+        return NULL;
+    }
+
     memset(trC->buf, 0, 513);
     int rVal;
     trC->ftdi = ftdi_new();
