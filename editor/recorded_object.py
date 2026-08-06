@@ -73,4 +73,4 @@ def recordedmethod(method=None, **kwargs):
         return decorator
     return _RecordedMethod(method, **kwargs)
 
-__all__ = [RecordedObject, recordedmethod]
+__all__ = ["RecordedObject", "recordedmethod"]

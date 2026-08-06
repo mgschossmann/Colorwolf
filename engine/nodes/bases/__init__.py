@@ -5,4 +5,11 @@ from .rounding_node import RoundingNode
 from .time_aware_node import TimeAwareNode
 from .viewer_node import ViewerNode
 
-__all__ = [ElementwisePolymorphicNode, FloatOperationNode, CompareNode, RoundingNode, TimeAwareNode, ViewerNode]
+__all__ = [
+    "CompareNode",
+    "ElementwisePolymorphicNode",
+    "FloatOperationNode",
+    "RoundingNode",
+    "TimeAwareNode",
+    "ViewerNode"
+]

@@ -93,16 +93,16 @@ all_datatypes_by_id[3] = Float
 all_datatypes_by_id[10] = Float
 
 __all__ = [
-    Integer,
-    Float,
-    Boolean,
-    VariableReference,
-    RGBColor,
-    Empty,
-    Event,
-    Vector2d,
-    Vector3d,
-    runtime_datatypes,
-    name_to_runtime_datatype_id,
-    all_datatypes_by_id
+    "Boolean",
+    "Empty",
+    "Event",
+    "Float",
+    "Integer",
+    "RGBColor",
+    "VariableReference",
+    "Vector2d",
+    "Vector3d",
+    "all_datatypes_by_id",
+    "name_to_runtime_datatype_id",
+    "runtime_datatypes"
 ]

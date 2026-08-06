@@ -63,4 +63,4 @@ def replayedmethod(method=None, **kwargs):
         return decorator
     return _ReplayedMethod(method, **kwargs)
 
-__all__ = [ReplayedObject, replayedmethod]
+__all__ = ["ReplayedObject", "replayedmethod"]

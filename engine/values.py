@@ -565,15 +565,15 @@ build_reflexive_casting_closure(all_datatypes)
 build_transitive_casting_closure(all_datatypes)
 
 __all__ = [
-    Integer,
-    Float,
-    Boolean,
-    VariableReference,
-    RGBColor,
-    Empty,
-    Event,
-    Vector2d,
-    Vector3d,
-    all_in_casting_preference_order,
-    all_datatypes_by_id
+    "Boolean",
+    "Empty",
+    "Event",
+    "Float",
+    "Integer",
+    "RGBColor",
+    "VariableReference",
+    "Vector2d",
+    "Vector3d",
+    "all_datatypes_by_id",
+    "all_in_casting_preference_order"
 ]

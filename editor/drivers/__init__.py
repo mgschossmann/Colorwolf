@@ -8,12 +8,12 @@ from .osc_output import OscOutputDriver
 from .vumeter_input import VumeterInputDriver
 
 __all__ = [
-    BaseDriver,
-    ArtnetInputDriver,
-    ArtnetOutputDriver,
-    EvdevInputDriver,
-    FtdiDmxOutputDriver,
-    OscInputDriver,
-    OscOutputDriver,
-    VumeterInputDriver
+    "ArtnetInputDriver",
+    "ArtnetOutputDriver",
+    "BaseDriver",
+    "EvdevInputDriver",
+    "FtdiDmxOutputDriver",
+    "OscInputDriver",
+    "OscOutputDriver",
+    "VumeterInputDriver"
 ]

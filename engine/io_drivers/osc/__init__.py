@@ -1,4 +1,4 @@
 from . import datatypes
 from .message import Message
 
-__all__ = [datatypes, Message]
+__all__ = ["Message", "datatypes"]
