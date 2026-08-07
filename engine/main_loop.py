@@ -1,6 +1,5 @@
 import sys
 import selectors
-import os
 import time
 
 from common import util

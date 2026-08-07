@@ -2,7 +2,6 @@ import ctypes
 import os
 import enum
 
-from . import opcodes
 
 class Datatype(enum.Enum):
     INT = enum.auto()

@@ -1,6 +1,5 @@
 from gi.repository import Gtk
 from gi.repository import Gdk
-from gi.repository import GLib
 
 from common import mutable
 from . import node_widgets
