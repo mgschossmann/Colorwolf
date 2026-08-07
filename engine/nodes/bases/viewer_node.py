@@ -1,4 +1,4 @@
-from engine.base_node import BaseNode
+from .base_node import BaseNode
 
 class ViewerNode(BaseNode):
     def deduce_constnesses(self, instance, input_constnesses):

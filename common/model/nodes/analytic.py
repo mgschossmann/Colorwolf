@@ -1,6 +1,6 @@
 import math
 from ..values import DatatypeId
-from ..base_node import BaseNode
+from .bases import BaseNode
 
 
 class PowerNode(BaseNode):

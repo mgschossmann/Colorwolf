@@ -10,7 +10,7 @@ from .node_elements import NodeInput
 from .node_elements import NodeOutput
 from .node_elements import NodeState
 from .node_elements import NodeFeedback
-from .base_node import BaseNode
+from .nodes import BaseNode
 from .io_setup import IOSetup
 from . import values
 

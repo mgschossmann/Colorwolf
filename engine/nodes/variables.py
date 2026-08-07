@@ -1,6 +1,6 @@
 from engine import values
 from common import mutable
-from engine.base_node import BaseNode
+from .bases import BaseNode
 from common import model
 
 

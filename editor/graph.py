@@ -7,7 +7,7 @@ from editor import uiconstants
 from common import model
 
 from editor import values
-from editor.base_node import BaseNode
+from editor.nodes import BaseNode
 
 from editor.recorded_object import RecordedObject, recordedmethod
 

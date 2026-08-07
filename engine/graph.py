@@ -14,7 +14,7 @@ from common import util
 from common import model
 
 from engine import values
-from engine.base_node import BaseNode
+from engine.nodes import BaseNode
 
 from engine.replayed_object import ReplayedObject, replayedmethod
 

@@ -1,5 +1,5 @@
 from ..values import DatatypeId
-from ..base_node import BaseNode
+from .bases import BaseNode
 
 
 class AddNode(BaseNode):

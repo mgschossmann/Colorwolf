@@ -1,4 +1,4 @@
-from editor.base_node import BaseNode
+from .bases import BaseNode
 from common import model
 from editor import values
 from common.model.values import DatatypeId

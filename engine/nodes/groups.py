@@ -1,7 +1,7 @@
 from engine import node_functions
 from engine.group_instance import GroupInstance
 
-from engine.base_node import BaseNode
+from .bases import BaseNode
 from engine.node_instance import NodeInstance
 from common import model
 

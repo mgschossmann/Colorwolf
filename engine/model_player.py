@@ -4,7 +4,7 @@ from collections.abc import Callable
 import functools
 
 from common import mutable
-from engine.base_node import BaseNode
+from engine.nodes import BaseNode
 from common.pollable_queue import PollableQueue
 from engine.replayed_object import required_value_deserializers, required_reference_deserializers
 from engine.pipeline import Pipeline

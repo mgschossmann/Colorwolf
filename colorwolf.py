@@ -6,7 +6,6 @@ from common.argument_parsing import create_argument_parser, initialize_settings
 from engine import main_loop
 import engine.pipeline
 import engine.io_setup
-import engine.nodes # this import currently ensures correct initialization of BaseNode.all_node_classes_by_id
 from engine.model_player import ModelPlayer
 
 
@@ -17,7 +16,6 @@ def main():
     if not args.headless:
         import editor.pipeline
         import editor.io_setup
-        import editor.nodes # this import currently ensures correct initialization of BaseNode.all_node_classes_by_id
         from editor.gtk_ui.editor_ui import EditorUI
         from editor.local_queue_model_recorder import LocalQueueModelRecorder
         from editor.feedback_player import FeedbackPlayer

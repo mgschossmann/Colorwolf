@@ -1,4 +1,4 @@
-from editor.base_node import BaseNode
+from .bases import BaseNode
 
 from .values import BooleanValueNode
 from .values import IntegerValueNode

@@ -3,7 +3,7 @@ import inspect
 import functools
 
 from common import mutable
-from editor.base_node import BaseNode
+from editor.nodes import BaseNode
 from editor.recorded_object import required_value_serializers, required_reference_serializers
 from editor.variable import Variable
 from editor.node_elements import NodeOutput

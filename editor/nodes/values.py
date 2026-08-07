@@ -1,4 +1,4 @@
-from editor.base_node import BaseNode
+from .bases import BaseNode
 from common import model
 
 class BooleanValueNode(model.nodes.BooleanValueNode, BaseNode):

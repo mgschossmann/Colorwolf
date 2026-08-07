@@ -1,6 +1,6 @@
 import math
 from engine import values
-from engine.base_node import BaseNode
+from .bases import BaseNode
 from engine.nsvm_backend.nsvm.random_sequence import generate_random_sequence, generate_random_permutation
 from common import model
 

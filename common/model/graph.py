@@ -1,7 +1,7 @@
 from common.exceptions import FileReadingException
 
 from . import values
-from .base_node import BaseNode
+from .nodes import BaseNode
 
 class Graph():
     all_datatypes = values

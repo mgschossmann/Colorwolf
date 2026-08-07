@@ -1,5 +1,5 @@
 from engine import values
-from engine.base_node import BaseNode
+from .base_node import BaseNode
 
 class TimeAwareNode(BaseNode):
     def multi_instance_function(self, instance, context):

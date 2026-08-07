@@ -4,10 +4,10 @@ from common import util
 
 from common.exceptions import FileReadingException
 
-from .node_elements import NodeInput
-from .node_elements import NodeOutput
-from .node_elements import NodeState
-from .node_elements import NodeFeedback
+from ...node_elements import NodeInput
+from ...node_elements import NodeOutput
+from ...node_elements import NodeState
+from ...node_elements import NodeFeedback
 
 class BaseNode():
     node_classname = "Base Node"
