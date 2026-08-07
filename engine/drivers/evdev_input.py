@@ -35,7 +35,7 @@ class EvdevInputDriver(BaseDriver, model.drivers.EvdevInputDriver):
             for path in settings["devices"]:
                 if path not in already_open_paths:
                     device = ActiveEvdevDevice(path, settings["devices"][path])
-                    self.sel.register(device.get_fd(), selectors.EVENT_READ, lambda fd, mask: device.process_input())
+                    self.sel.register(device.get_fd(), selectors.EVENT_READ, lambda fd, mask, device=device: device.process_input())
                     self.evdev_devices.append(device)
 
         self.evdev_fds = [device.get_fd() for device in self.evdev_devices]
