@@ -7,7 +7,7 @@ from .variable import Variable
 
 from common.exceptions import FileReadingException
 
-class Pipeline():
+class Pipeline:
     step_type = Step
     group_type = Group
     variable_type = Variable

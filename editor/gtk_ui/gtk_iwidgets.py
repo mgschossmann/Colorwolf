@@ -7,7 +7,7 @@ from . import variable_chooser_dialog
 from .live_gtk_color_chooser.color_chooser_gtk_widget import ColorChooserGtkWidget
 
 
-class BaseGtkIwidget():
+class BaseGtkIwidget:
     def __init__(self, node_input, sidebar):
         self.node_input = node_input
         self.title = node_input.title

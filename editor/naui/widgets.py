@@ -86,7 +86,7 @@ class Multi1DContainerDynamic(Widget):
         return False
 
 
-class _OverlayMixin():
+class _OverlayMixin:
     def draw(self, cr):
         for child in self._children:
             child.draw(cr)
@@ -105,7 +105,7 @@ class _OverlayMixin():
         return mutable.Size(max_width, max_height)
     
 
-class _GenericListMixin():
+class _GenericListMixin:
     def draw(self, cr):
         for child, child_rect in self._drawn_children:
             self.draw_child(child_rect, cr, child)

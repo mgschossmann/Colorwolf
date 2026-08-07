@@ -2,7 +2,7 @@ from common import util
 
 from engine.node_element_instances import NodeInputInstance, NodeOutputInstance, NodeStateInstance, NodeFeedbackInstance
 
-class NodeInstance():
+class NodeInstance:
     def __init__(self, graph_instance, node, *, initialize=True):
         self.graph_instance = graph_instance
         self.node = node

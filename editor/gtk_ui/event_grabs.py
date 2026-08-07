@@ -13,7 +13,7 @@ button_masks = {
     5: Gdk.ModifierType.BUTTON5_MASK
 }
 
-class EventGrab():
+class EventGrab:
     def __init__(self):
         self.destroyed = False
 

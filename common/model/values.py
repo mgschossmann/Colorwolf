@@ -41,7 +41,7 @@ def type_id_can_cast_from(to_id, from_id):
     if to_id == DatatypeId.INTEGER:
         return type_id_can_cast_from(DatatypeId.BOOLEAN, from_id)
 
-class BaseValue():
+class BaseValue:
     def _description_has_entry(description, name, type):
         if name not in description.keys():
             return False

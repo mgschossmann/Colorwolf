@@ -3,7 +3,7 @@ import numpy as np
 import threading
 
 
-class VUMeter():
+class VUMeter:
     def __init__(self, softness, num_channels):
         self.softness = softness
         self.num_channels = num_channels

@@ -2,7 +2,7 @@ from editor import uiconstants
 from common import mutable
 from editor import naui
 
-class BaseIwidget():
+class BaseIwidget:
     @property
     def constness(self):
         if self.direction == "input":

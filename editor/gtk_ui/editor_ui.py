@@ -16,7 +16,7 @@ from common.timing_statistics import TimingStatistics
 from common import settings
 
 
-class EditorUI():
+class EditorUI:
     def __init__(self, pipeline=None, io_setup=None, recorder=None):
         self.recorder = recorder
 

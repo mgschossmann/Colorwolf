@@ -1,6 +1,6 @@
 from common import mutable
 
-class Widget():
+class Widget:
     def __init__(self, *, wdclass="", **kwargs):
         self._datasource = None
         self._default_data = {}

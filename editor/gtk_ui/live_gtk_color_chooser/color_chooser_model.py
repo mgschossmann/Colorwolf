@@ -1,7 +1,7 @@
 from editor import uiconstants
 from common import util
 
-class ColorChooserState():
+class ColorChooserState:
     def __init__(self):
 
         self.callback = None

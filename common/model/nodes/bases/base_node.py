@@ -9,7 +9,7 @@ from ...node_elements import NodeOutput
 from ...node_elements import NodeState
 from ...node_elements import NodeFeedback
 
-class BaseNode():
+class BaseNode:
     node_classname = "Base Node"
     deprecated = False
     all_node_classes_by_id = {}

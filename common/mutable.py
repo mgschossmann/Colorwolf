@@ -1,4 +1,4 @@
-class Rect():
+class Rect:
     def __init__(self, x, y, w, h):
         self.x = x
         self.y = y
@@ -21,7 +21,7 @@ class Rect():
     def clone(self):
         return Rect(self.x, self.y, self.w, self.h)
 
-class Size():
+class Size:
     def __init__(self, w, h):
         self.w = w
         self.h = h
@@ -29,7 +29,7 @@ class Size():
     def clone(self):
         return Size(self.w, self.h)
 
-class Position():
+class Position:
     def __init__(self, x, y):
         self.x = x
         self.y = y
@@ -49,7 +49,7 @@ class Position():
     def clone(self):
         return Position(self.x, self.y)
 
-class Padding():
+class Padding:
     def __init__(self, left, right, top, bottom):
         self.left = left
         self.right = right
@@ -59,7 +59,7 @@ class Padding():
     def clone(self):
         return Padding(self.left, self.right, self.top, self.bottom)
 
-class Color():
+class Color:
     def __init__(self, red, green, blue, alpha):
         self.r = red
         self.g = green
@@ -69,7 +69,7 @@ class Color():
     def clone(self):
         return Color(self.r, self.g, self.b, self.a)
 
-class Mutable():
+class Mutable:
     def __init__(self, value):
         self.value = value
 

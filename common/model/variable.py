@@ -3,7 +3,7 @@ import weakref
 from common import mutable
 from . import values
 
-class Variable():
+class Variable:
     all_datatypes_by_id = values.all_datatypes_by_id
 
     def __init__(self, name, datatype_id, pipeline, variable_id, input_path="", output_path="", length=1):

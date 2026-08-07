@@ -1,6 +1,6 @@
 from engine import values
 
-class NodeInputInstance():
+class NodeInputInstance:
     def __init__(self, graph_instance, node_input, node_instance):
         self.graph_instance = graph_instance
         self.node_input = node_input
@@ -147,7 +147,7 @@ class NodeInputInstance():
     def deregister(self):
         self.node_input.instances.pop(self.graph_instance)
 
-class NodeOutputInstance():
+class NodeOutputInstance:
     def __init__(self, graph_instance, node_output, node_instance):
         self.graph_instance = graph_instance
         self.node_output = node_output
@@ -225,7 +225,7 @@ class NodeOutputInstance():
         self.node_output.instances.pop(self.graph_instance)
 
 
-class NodeStateInstance():
+class NodeStateInstance:
     def __init__(self, graph_instance, node_state, node_instance):
         self.graph_instance = graph_instance
         self.node_state = node_state
@@ -301,7 +301,7 @@ class NodeStateInstance():
         self.node_state.instances.pop(self.graph_instance)
 
 
-class NodeFeedbackInstance():
+class NodeFeedbackInstance:
     def __init__(self, graph_instance, node_feedback, node_instance):
         self.graph_instance = graph_instance
         self.node_feedback = node_feedback

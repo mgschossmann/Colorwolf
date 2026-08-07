@@ -2,7 +2,7 @@ from engine.node_instance import NodeInstance
 
 from common import util
 
-class GraphInstance():
+class GraphInstance:
     def __init__(self, graph):
         self.graph = graph
         self.graph.instances.append(self)

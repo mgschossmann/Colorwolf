@@ -2,7 +2,7 @@ import socket as _socket
 import struct as _struct
 import random as _random
 
-class Output():
+class Output:
     def __init__(self, host="localhost", port=0x1936, ipv6=False, broadcast=False):
         self._port = port
         self._host = host
@@ -36,7 +36,7 @@ class Output():
 
 
 
-class Input():
+class Input:
     def __init__(self, universes, host="localhost", port=0x1936, ipv6=False):
         self.ipv6 = ipv6
         if ipv6:

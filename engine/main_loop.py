@@ -11,7 +11,7 @@ from engine.model import Model
 from common.timing_statistics import TimingStatistics
 
 
-class MainLoop():
+class MainLoop:
     def __init__(self, frequency, pipeline=None, io_setup=None, backend="python", print_timings=False):
         self.model = Model(self, pipeline, io_setup)
         self.backend = backend

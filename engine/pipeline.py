@@ -49,7 +49,7 @@ class Pipeline(model.Pipeline, ReplayedObject):
         for variable in self.variables:
             variable._update_storage_if_needed()
 
-    class _compilation_context():
+    class _compilation_context:
         def __init__(self, main_loop):
             self.main_loop = main_loop
 
@@ -81,7 +81,7 @@ class Pipeline(model.Pipeline, ReplayedObject):
     def execute(self, main_loop):
         for step in self.steps:
             if step.is_active():
-                class execution_context():
+                class execution_context:
                     def __init__(self, main_loop):
                         self.main_loop = main_loop
         

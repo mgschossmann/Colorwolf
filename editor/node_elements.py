@@ -209,7 +209,7 @@ class NodeColorDisplay:
         return self.iwidget
 
 
-class Connection():
+class Connection:
     def __init__(self, output, input):
         self.output = output
         self.input = input

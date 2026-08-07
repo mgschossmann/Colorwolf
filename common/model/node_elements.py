@@ -1,6 +1,6 @@
 from common import mutable
 
-class NodeInput():
+class NodeInput:
     # datatype specifies the datatype that will be provided by the iwidget
     def __init__(self, parent, title, datatype, *args, requires_const=False):
         self.title = mutable.Mutable(title)
@@ -44,7 +44,7 @@ class NodeInput():
         self.source = source
         self.connected = True
 
-class NodeOutput():
+class NodeOutput:
     def __init__(self, parent, title, datatype):
         self.title = mutable.Mutable(title)
         self._datatype = datatype
@@ -60,7 +60,7 @@ class NodeOutput():
 
         return new_output
 
-class NodeState():
+class NodeState:
     def __init__(self, parent, title, datatype, *args, force_single=False):
         self.title = mutable.Mutable(title)
         self.parent = parent
@@ -76,7 +76,7 @@ class NodeState():
         return new_state
 
 
-class NodeFeedback():
+class NodeFeedback:
     def __init__(self, parent, title, datatype):
         self.title = mutable.Mutable(title)
         self._datatype = datatype

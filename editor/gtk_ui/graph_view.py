@@ -67,7 +67,7 @@ class GroupMenuCategory:
             self.subcategories[name].fill_treestore(model, submenu_parent)
 
 
-class GraphView():
+class GraphView:
     def __init__(self, editor_ui):
         self.editor_ui = editor_ui
 

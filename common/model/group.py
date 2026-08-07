@@ -8,7 +8,7 @@ from . import nodes
 from . import values
 
 
-class GroupInput():
+class GroupInput:
     def __init__(self, group, title):
         self.group = group
         self.title = mutable.Mutable(title)
@@ -81,7 +81,7 @@ class GroupInput():
         return {"title": self.title.value}
 
 
-class GroupOutput():
+class GroupOutput:
     def __init__(self, group, title):
         self.group = group
         self.title = mutable.Mutable(title)

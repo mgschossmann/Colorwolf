@@ -13,7 +13,7 @@ class StepActivationView(Gtk.Box):
         INT = enum.auto()
         FLOAT = enum.auto()
 
-    class PauseEditability():
+    class PauseEditability:
         def __init__(self, step_activation_view):
             self.step_activation_view = step_activation_view
 
