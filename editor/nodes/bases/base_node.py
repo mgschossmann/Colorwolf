@@ -98,7 +98,8 @@ class BaseNode(model.BaseNode, RecordedObject):
         return connections
 
     def update_displayed_constness(self, graph_instance):
-        return any(list(output.update_displayed_constness(graph_instance) for output in self.outputs))
+        redraw_requests = [output.update_displayed_constness(graph_instance) for output in self.outputs]
+        return any(redraw_requests)
 
     def select(self):
         self.selected = True

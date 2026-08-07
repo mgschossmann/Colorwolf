@@ -241,9 +241,7 @@ class Empty(BaseValue):
         return self.__class__()
 
     def equals(self, other):
-        if not isinstance(other, Empty):
-            return False
-        return True
+        return isinstance(other, Empty)
 
     @classmethod
     def from_description(cls, description, variables_map={}):

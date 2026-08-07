@@ -205,11 +205,11 @@ class StorageNodeStoreFunctionInstance(NodeFunctionInstance):
         input_multiplicity = self.sources[0].get_multiplicity()
         input_datatype = self.sources[0].get_effective_datatype()
 
-        if not self.constness == input_constness:
+        if self.constness != input_constness:
             print(util.print_bold_red("deduction failure: contness at StorageNode input changed after precompile"))
             self.node_instance.set_deduction_error_state(True)
             return False
-        if not self.multiplicity == input_multiplicity:
+        if self.multiplicity != input_multiplicity:
             print(util.print_bold_red("deduction failure: multiplicity at StorageNode input changed after precompile"))
             self.node_instance.set_deduction_error_state(True)
             return False

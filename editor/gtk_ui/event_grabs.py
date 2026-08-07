@@ -169,11 +169,11 @@ class HandleConnectingEventGrab(DragEventGrab):
             
         if iwidget is not None:
             if self.da.arising_connection.direction == "from_output":
-                if not iwidget.element.source == self.da.arising_connection.iwidget.element:
+                if iwidget.element.source != self.da.arising_connection.iwidget.element:
                     iwidget.element.connect(self.da.arising_connection.iwidget.element)
                     iwidget.element.connection_hidden = False
             if self.da.arising_connection.direction == "from_input":
-                if not self.da.arising_connection.iwidget.element.source == iwidget.element:
+                if self.da.arising_connection.iwidget.element.source != iwidget.element:
                     self.da.arising_connection.iwidget.element.connect(iwidget.element)
                     self.da.arising_connection.iwidget.element.connection_hidden = False
 

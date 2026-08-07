@@ -1,5 +1,5 @@
 import socket as _socket
-import _struct as _struct
+import struct as _struct
 import random as _random
 
 class Output():
@@ -54,7 +54,7 @@ class Input():
     def update(self):
         while True:
             try:
-                data, src = self._sock.recvfrom(1024)
+                data, _src = self._sock.recvfrom(1024)
             except BlockingIOError:
                 break                                               # no more packet left
             

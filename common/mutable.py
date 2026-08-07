@@ -16,13 +16,7 @@ class Rect():
         return Size(self.w, self.h)
 
     def contains(self, pos):
-        if (
-            pos.x >= self.x and pos.x < self.x + self.w and 
-            pos.y >= self.y and pos.y < self.y + self.h
-           ):
-            return True
-        else:
-            return False
+        return bool(pos.x >= self.x and pos.x < self.x + self.w and pos.y >= self.y and pos.y < self.y + self.h)
 
     def clone(self):
         return Rect(self.x, self.y, self.w, self.h)

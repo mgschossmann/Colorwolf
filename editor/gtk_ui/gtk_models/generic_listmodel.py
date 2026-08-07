@@ -36,7 +36,7 @@ class GenericGtkListmodel(GObject.GObject, Gtk.TreeModel):
 
     def _index_from_path(self, path):
         indices = path.get_indices()
-        if not len(indices) == 1:
+        if len(indices) != 1:
             return -1
         index = indices[0]
         return index
@@ -185,10 +185,7 @@ class DragAndDropReorderableGtkListmodel(GenericGtkListmodel, Gtk.TreeDragSource
         return src_path
 
     def _check_drag_and_drop_paths(self, src_path, dest_path):
-        if src_path.get_depth() != 1 or dest_path.get_depth() != 1:
-            return False
-        else:
-            return True
+        return src_path.get_depth() == 1 and dest_path.get_depth() == 1
     
     def do_drag_data_received(self, dest_path, selection_data):
         src_path = self._get_path_from_selection_data(selection_data)
@@ -205,7 +202,4 @@ class DragAndDropReorderableGtkListmodel(GenericGtkListmodel, Gtk.TreeDragSource
         if src_path is None:
             return False
 
-        if not self._check_drag_and_drop_paths(src_path, dest_path):
-            return False
-
-        return True
+        return self._check_drag_and_drop_paths(src_path, dest_path)

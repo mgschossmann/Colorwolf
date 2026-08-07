@@ -123,9 +123,9 @@ class Program:
             assert value.allocation_number is not None
             by_allocation_number[value.allocation_number].add(value)
 
-        for values in by_allocation_number.values():
-            writers = set.union(*[value.writers for value in values])
-            readers = set.union(*[value.readers for value in values])
+        for vs in by_allocation_number.values():
+            writers = set.union(*[value.writers for value in vs])
+            readers = set.union(*[value.readers for value in vs])
 
             max_reader_position = max((reader.position for reader in readers), default=0)
 

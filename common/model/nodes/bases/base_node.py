@@ -229,7 +229,7 @@ class BaseNode():
 
         if description["class_id"] not in cls.all_node_classes_by_id.keys():
             raise FileReadingException("invalid 'class_id' specified in node description")
-        if description["node_id"] not in range(0, number_of_nodes):
+        if description["node_id"] not in range(number_of_nodes):
             raise FileReadingException("invalid 'node_id' specified in node description")
 
         node_id = description["node_id"]
@@ -241,7 +241,7 @@ class BaseNode():
             if not isinstance(description["group_id"], int):
                 raise FileReadingException("key 'group_id' in node description has wrong type")
             group_id = description["group_id"]
-            if group_id not in range(0, len(groups_map)):
+            if group_id not in range(len(groups_map)):
                 raise FileReadingException("invalid 'group_id' specified in node description")
             node = cls.all_node_classes_by_id[class_id](groups_map[group_id], description["x"], description["y"])
         else:

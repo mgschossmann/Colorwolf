@@ -153,9 +153,7 @@ class EditorUI():
     def handle_key_press(self, window, event):
         if window.propagate_key_event(event):
             return True
-        if self.graph_view.nodearea.cb_event(self.graph_view.nodearea, event):
-            return True
-        return False
+        return self.graph_view.nodearea.cb_event(self.graph_view.nodearea, event)
 
     def reset_pipeline(self):
         new_pipeline = Pipeline(initial_steps=[pipeline_step.Step(name="Step 1")])

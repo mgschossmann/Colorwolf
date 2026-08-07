@@ -1,7 +1,7 @@
 import selectors
 import socket
 
-import engine.io_drivers.osc as osc
+from engine.io_drivers import osc
 
 from .base import BaseDriver
 from common import model

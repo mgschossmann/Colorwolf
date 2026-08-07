@@ -288,9 +288,8 @@ class Pipeline():
     def load_from_file(cls, filename):
         pipeline_description = None
         try:
-            f = open(filename, "r")
-            pipeline_description = json.load(f)
-            f.close()
+            with open(filename, "r") as f:
+                pipeline_description = json.load(f)
         except Exception:
             print("Error when reading file: " + filename+"\n\n")
             return None
@@ -308,6 +307,6 @@ class Pipeline():
                 print("saved pipeline to " + filename+"\n\n")
                 out_f.close()
             return True
-        except IOError:
+        except OSError:
             print("error writing to " + filename+"\n\n")
             return False

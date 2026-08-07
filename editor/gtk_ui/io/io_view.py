@@ -98,7 +98,7 @@ class IntegerListSettingProp(SettingProp):
     def get_value(self):
         text = self.widget.get_text()
         try:
-            value = set(int(e.strip()) for e in text.split(",") if int(e.strip()) >= self.min and int(e.strip()) <= self.max)
+            value = {int(e.strip()) for e in text.split(",") if int(e.strip()) >= self.min and int(e.strip()) <= self.max}
         except Exception:
             value = set()
         self.set_value(value)
@@ -164,7 +164,7 @@ class EvdevDevicesSettingProp(SettingProp):
             self.model.append([name, path, phys, vendor, product])
 
     def edit_button_callback(self, button):
-        model, iter = self.selection.get_selected()
+        _, iter = self.selection.get_selected()
         if iter is not None:
             path = self.model.get_value(iter, 1)
             self.edit_patching(path)

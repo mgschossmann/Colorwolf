@@ -2,7 +2,7 @@ from gi.repository import Gdk
 
 def get_pointer_position(widget):
     seat = widget.get_display().get_default_seat()
-    window, x, y, mask = widget.get_window().get_device_position(seat.get_pointer())
+    _window, x, y, _mask = widget.get_window().get_device_position(seat.get_pointer())
 
     _, x_root, y_root = widget.get_window().get_origin()
     x_root += x

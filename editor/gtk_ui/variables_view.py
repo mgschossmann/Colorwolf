@@ -143,7 +143,7 @@ class VariablesView(Gtk.Box):
 
     def callback_button_remove(self, button):
         if self.pipeline is not None:
-            model, iter_sorted = self.selection.get_selected()
+            _, iter_sorted = self.selection.get_selected()
             if iter_sorted is not None:
                 iter = self.sorted_model.convert_iter_to_child_iter(iter_sorted)
                 self.pipeline.remove_variable(self.model.get_value(iter, 5).variable)

@@ -96,7 +96,7 @@ class HueAndSaturationCircle(Widget):
     def _build_pattern(self):
         mp = cairo.MeshPattern()
 
-        for start_index in range(0, 6):
+        for start_index in range(6):
             # format: position, color
             [p1, p2] = [(self.cosine_values[i%6], self.sine_values[i%6]) for i in range(start_index, start_index+2)]
             [c1, c2] = [self.rgb_values[i%6] for i in range(start_index, start_index+2)]

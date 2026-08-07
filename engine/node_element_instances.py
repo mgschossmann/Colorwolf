@@ -68,9 +68,7 @@ class NodeInputInstance():
                 self.source = self.node_input.source.instances[self.graph_instance]
             return self.source._constness
         else:
-            if self.node_input._datatype == values.Event:
-                return False
-            return True
+            return self.node_input._datatype != values.Event
 
     def needs_event_counter_flush(self):
         return not self.node_input.connected and self.node_input._datatype == values.Event

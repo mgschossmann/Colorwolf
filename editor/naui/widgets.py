@@ -100,10 +100,8 @@ class _OverlayMixin():
         max_height = 0
         for child in self._children:
             size = child.get_required_size(rcd)
-            if max_width < size.w:
-                max_width = size.w
-            if max_height < size.h:
-                max_height = size.h
+            max_width = max(max_width, size.w)
+            max_height = max(max_height, size.h)
         return mutable.Size(max_width, max_height)
     
 
@@ -133,8 +131,7 @@ class _VerticalListMixin(_GenericListMixin):
         height = 0
         for child in self._children:
             size = child.get_required_size(rcd)
-            if max_width < size.w:
-                max_width = size.w
+            max_width = max(max_width, size.w)
             height += size.h
         return mutable.Size(max_width, height)
 
@@ -159,8 +156,7 @@ class _HorizontalListMixin(_GenericListMixin):
         width = 0
         for child in self._children:
             size = child.get_required_size(rcd)
-            if max_height < size.h:
-                max_height = size.h
+            max_height = max(max_height, size.h)
             width += size.w
         return mutable.Size(width, max_height)
 
@@ -289,8 +285,7 @@ class AlignLeft(SingleContainer):
             return
         size = self._child.get_required_size(rcd)
         w = size.w
-        if w > self._size.w:
-            w = self._size.w
+        w = min(w, self._size.w)
         self._child_rect = mutable.Rect(0, 0, w, self._size.h)
         self._child.recalculate(self._child_rect.size(), self._position + self._child_rect.position(), rcd)
 
@@ -310,8 +305,7 @@ class AlignRight(SingleContainer):
             return
         size = self._child.get_required_size(rcd)
         x = self._size.w-size.w
-        if x < 0:
-            x = 0
+        x = max(x, 0)
         self._child_rect = mutable.Rect(x, 0, self._size.w-x, self._size.h)
         self._child.recalculate(self._child_rect.size(), self._position + self._child_rect.position(), rcd)
         
@@ -533,7 +527,7 @@ class Label(Widget):
         text = self.get_data("text").value
         font_size = self.get_data("font_size").value
         font_face = self.get_data("font_face")
-        scale = scale = rcd["scale"].value
+        scale = rcd["scale"].value
         
         cr.set_font_size(font_size*scale)
         cr.select_font_face(font_face)

@@ -137,7 +137,8 @@ class Graph(model.Graph, RecordedObject):
                 return redraw_needed
     
     def update_displayed_constness(self, graph_instance):
-        return any(list(node.update_displayed_constness(graph_instance) for node in self.nodes))
+        redraw_requests = [node.update_displayed_constness(graph_instance) for node in self.nodes]
+        return any(redraw_requests)
 
     def dispatch_compilation_feedback(self, feedback):
         node_compilation_feedback = feedback

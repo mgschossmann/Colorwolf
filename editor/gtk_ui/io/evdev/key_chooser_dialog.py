@@ -90,7 +90,7 @@ class EvdevKeyChooserDialog(Gtk.Dialog):
         self.autodetect_button.set_sensitive(False)
 
     def row_selected_callback(self, selection):
-        model, iter = self.selection.get_selected()
+        _, iter = self.selection.get_selected()
         if iter is not None:
             key_code = self.model.get_value(iter, 0)
             is_switch = self.model.get_value(iter, 3)

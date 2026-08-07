@@ -77,19 +77,19 @@ class GenericTreeEditor(Gtk.Box):
         model.add_new_element_after(iter)
 
     def callback_button_remove(self, button):
-        model, iter = self.selection.get_selected()
+        _, iter = self.selection.get_selected()
         if iter is not None:
             self.model.remove_element(iter)
 
     def callback_button_down(self, button):
-        model, iter = self.selection.get_selected()
+        _, iter = self.selection.get_selected()
         if iter is not None:
             next = self.model.iter_next(iter)
             if next is not None:
                 self.model.swap_elements(iter, next)
 
     def callback_button_up(self, button):
-        model, iter = self.selection.get_selected()
+        _, iter = self.selection.get_selected()
         if iter is not None:
             previous = self.model.iter_previous(iter)
             if previous is not None:

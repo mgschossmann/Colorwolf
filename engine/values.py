@@ -1,4 +1,4 @@
-import engine.io_drivers.osc as osc
+from engine.io_drivers import osc
 
 from functools import partial
 

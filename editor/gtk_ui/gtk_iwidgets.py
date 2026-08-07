@@ -297,7 +297,7 @@ class Vector3dGtkIwidget(BaseGtkIwidget):
     def spin_callback_y(self, spin_button):
         value = self.node_input.value
         self.node_input.set_static_value(values.Vector3d(value.x, spin_button.get_value(), value.z))
-#
+
     def spin_callback_z(self, spin_button):
         value = self.node_input.value
         self.node_input.set_static_value(values.Vector3d(value.x, value.y, spin_button.get_value()))

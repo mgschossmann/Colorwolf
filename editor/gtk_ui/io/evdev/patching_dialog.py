@@ -76,7 +76,7 @@ class PatchListView(Gtk.Box):
             self.model.append([code, is_switch, name, ""])
 
     def callback_button_remove(self, button):
-        model, iter = self.selection.get_selected()
+        _, iter = self.selection.get_selected()
         if iter is not None:
             self.model.remove(iter)
 

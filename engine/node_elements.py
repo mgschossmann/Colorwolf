@@ -41,7 +41,7 @@ class NodeInput(model.NodeInput, ReplayedObject):
             return
         node_input_instance = self.instances[graph_instance]
         node_input_instance.increment_event_counter()
-#
+
     @replayedmethod(reference_parameters={"source"})
     def connect(self, source: NodeOutput):
         super().connect(source)

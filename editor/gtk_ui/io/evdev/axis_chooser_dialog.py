@@ -97,7 +97,7 @@ class EvdevAxisChooserDialog(Gtk.Dialog):
             self.response(Gtk.ResponseType.OK)
 
     def row_selected_callback(self, selection):
-        model, iter = self.selection.get_selected()
+        _, iter = self.selection.get_selected()
         if iter is not None:
             abs_code = self.model.get_value(iter, 0)
             self.set_selected_axis(abs_code)

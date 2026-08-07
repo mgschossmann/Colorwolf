@@ -161,7 +161,7 @@ class Graph(model.Graph, ReplayedObject):
 
         if ordering.has_cycles():
             cycles = ordering.get_cycles()
-            affected_functions_and_inputs = set(x for c in cycles for (x, _) in c)
+            affected_functions_and_inputs = {x for c in cycles for (x, _) in c}
             affected_functions = [x for x in affected_functions_and_inputs if isinstance(x, NodeFunction)]
             print(util.print_bold_red(f"Found {len(cycles)} cycles spanning a total of {len(affected_functions)} functions"))
             recursive_inputs = [x for x in affected_functions_and_inputs if isinstance(x, NodeInput)]
