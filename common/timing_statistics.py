@@ -6,13 +6,23 @@ class TimingStatistics:
         self.previous_measurement_valid = False
         self.last_time_after_output = 0
         self.reset_measurements()
+        self.measured_pipeline_compilation_timings = []
         self.measured_pipeline_initialization_timings = []
         self.measured_pipeline_execution_timings = []
         self.measured_pipeline_output_timings = []
         self.measured_cycle_durations = []
 
-    def provide_measurements(self, time_before_initialization, time_after_initialization, time_after_execution, time_after_output):
+    def provide_measurements(
+        self,
+        time_before_compilation,
+        time_after_compilation,
+        time_before_initialization,
+        time_after_initialization,
+        time_after_execution,
+        time_after_output,
+    ):
         if self.previous_measurement_valid:
+            self.measured_pipeline_compilation_timings.append(time_before_initialization - time_before_compilation)
             self.measured_pipeline_initialization_timings.append(time_after_initialization - time_before_initialization)
             self.measured_pipeline_execution_timings.append(time_after_execution - time_after_initialization)
             self.measured_pipeline_output_timings.append(time_after_output - time_after_execution)
@@ -21,6 +31,7 @@ class TimingStatistics:
         self.last_time_after_output = time_after_output
 
     def reset_measurements(self):
+        self.measured_pipeline_compilation_timings = []
         self.measured_pipeline_initialization_timings = []
         self.measured_pipeline_execution_timings = []
         self.measured_pipeline_output_timings = []
@@ -29,6 +40,10 @@ class TimingStatistics:
     @property
     def num_measurements(self):
         return len(self.measured_pipeline_initialization_timings)
+
+    @property
+    def max_compilation_timings(self):
+        return max(self.measured_pipeline_compilation_timings)
 
     @property
     def avg_pipeline_initialization_timings(self):

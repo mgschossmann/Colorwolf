@@ -166,6 +166,7 @@ class EditorUI:
         self.timing_statistics.provide_measurements(*time_measurements)
         if self.timing_statistics.num_measurements == int(settings.execution_frequency * settings.timing_analysis_refresh_interval):
             self.statusbar.set_timings(
+                self.timing_statistics.max_compilation_timings,
                 self.timing_statistics.avg_pipeline_initialization_timings,
                 self.timing_statistics.avg_pipeline_execution_timings,
                 self.timing_statistics.avg_pipeline_output_timings,

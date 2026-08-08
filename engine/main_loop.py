@@ -55,7 +55,7 @@ class MainLoop:
         self.set_all_changed = True
 
         if self.print_timings:
-            print("\n\n\n\n")
+            print("\n\n\n\n\n")
 
         frame_target_time = time.monotonic()
         try:
@@ -93,6 +93,8 @@ class MainLoop:
 
         error_this_time = False
 
+        time_before_compilation = time.perf_counter_ns()
+
         try:
             if self.backend == "python":
                 self.pipeline.compile_if_needed(self)
@@ -106,6 +108,8 @@ class MainLoop:
             # ensure that no invalid compilation results leak into the next compilation
             self.pipeline.invalidate_all_compilation_results()
             error_this_time = True
+
+        time_after_compilation = time.perf_counter_ns()
 
         if self.feedback_recorder is not None:
             if self.backend == "nsvm":
@@ -168,7 +172,14 @@ class MainLoop:
 
         time_after_output = time.perf_counter_ns()
 
-        time_measurements = (time_before_initialization, time_after_initialization, time_after_execution, time_after_output)
+        time_measurements = (
+            time_before_compilation,
+            time_after_compilation,
+            time_before_initialization,
+            time_after_initialization,
+            time_after_execution,
+            time_after_output
+        )
 
         if self.feedback_recorder is not None:
             if self.backend == "nsvm":
@@ -180,8 +191,12 @@ class MainLoop:
         if self.timing_statistics.num_measurements == self.timing_analysis_refresh_interval:
             if not error_this_time:
                 if self.print_timings:
-                    print("\x1b[5A\r" + util.ansi_end_color, end="")
+                    print("\x1b[6A\r" + util.ansi_end_color, end="")
 
+                    compilation_text = (
+                        "compilation     : " +
+                        util.nanoseconds_to_human_readable(self.timing_statistics.max_compilation_timings, precision=2)
+                    )
                     initialization_text = (
                         "initialization  : " +
                         util.nanoseconds_to_human_readable(self.timing_statistics.avg_pipeline_initialization_timings, precision=2)
@@ -203,6 +218,7 @@ class MainLoop:
                         util.nanoseconds_to_human_readable(self.timing_statistics.max_cycle_jitter, precision=2)
                     )
 
+                    print(compilation_text)
                     print(initialization_text)
                     print(execution_text)
                     print(output_text)
