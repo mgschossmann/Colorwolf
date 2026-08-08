@@ -6,7 +6,7 @@ from common.argument_parsing import create_argument_parser, initialize_settings
 from engine import main_loop
 import engine.pipeline
 import engine.io_setup
-from engine.model_player import ModelPlayer
+from engine.local_queue_model_player import LocalQueueModelPlayer
 from engine.local_queue_feedback_recorder import LocalQueueFeedbackRecorder
 
 
@@ -19,7 +19,7 @@ def main():
         import editor.io_setup
         from editor.gtk_ui.editor_ui import EditorUI
         from editor.local_queue_model_recorder import LocalQueueModelRecorder
-        from editor.feedback_player import FeedbackPlayer
+        from editor.local_queue_feedback_player import LocalQueueFeedbackPlayer
 
     Pipeline = engine.pipeline.Pipeline if args.headless else editor.pipeline.Pipeline
 
@@ -46,8 +46,8 @@ def main():
 
         editor_io_setup = editor.io_setup.IOSetup(**initial_settings)
 
-        with ModelPlayer(ml, ml.model) as model_player:
-            with FeedbackPlayer() as feedback_player:
+        with LocalQueueModelPlayer(ml, ml.model) as model_player:
+            with LocalQueueFeedbackPlayer() as feedback_player:
                 model_recorder = LocalQueueModelRecorder(model_player.queue)
                 feedback_recorder = LocalQueueFeedbackRecorder(feedback_player.queue)
                 pe = EditorUI(pipeline, editor_io_setup, model_recorder)

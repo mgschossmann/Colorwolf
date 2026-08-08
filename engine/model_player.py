@@ -1,11 +1,9 @@
-import selectors
 import inspect
 from collections.abc import Callable
 import functools
 
 from common import mutable
 from engine.nodes import BaseNode
-from common.pollable_queue import PollableQueue
 from engine.replayed_object import required_value_deserializers, required_reference_deserializers
 from engine.pipeline import Pipeline
 from engine.variable import Variable
@@ -148,8 +146,6 @@ class ModelPlayer:
         assert set(reference_deserializers.keys()).issuperset(required_reference_deserializers), f"Missing reference deserializers for {required_reference_deserializers - set(reference_deserializers.keys())}"
         self.main_loop = main_loop
         self.model = model
-        self.queue = PollableQueue()
-        self.main_loop.sel.register(self.queue.fd, selectors.EVENT_READ, self.on_queue_fd)
 
     def dispatch(self, name, tree_path, *arguments):
         object = self.model.resolve_tree_path(tree_path)
@@ -162,17 +158,3 @@ class ModelPlayer:
         )
 
         method(*deserialized_args)
-
-    def on_queue_fd(self, fd, mask):
-        for recorded_method_call in self.queue.get_all():
-            #print(recorded_method_call)
-            self.dispatch(*recorded_method_call)
-
-    def close(self):
-        self.queue.close()
-
-    def __enter__(self):
-        return self
-
-    def __exit__(self, type, value, traceback):
-        self.close()
