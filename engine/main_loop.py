@@ -18,7 +18,7 @@ class MainLoop:
         self.frequency = frequency
         self.timing_analysis_refresh_interval = int(frequency * settings.timing_analysis_refresh_interval)
         self.sel = selectors.DefaultSelector()
-        self.feedback_queue = None
+        self.feedback_recorder = None
 
         self.ticknumber = 0
         self.programm_running = False
@@ -79,8 +79,8 @@ class MainLoop:
             self.io_setup.deinitialize()
             self.sel.close()
 
-    def set_feedback_queue(self, queue):
-        self.feedback_queue = queue
+    def set_feedback_recorder(self, queue):
+        self.feedback_recorder = queue
         self.pipeline.reset_cached_compilation_feedback()
         self.pipeline.invalidate_all_compilation_feedback()
 
@@ -107,11 +107,11 @@ class MainLoop:
             self.pipeline.invalidate_all_compilation_results()
             error_this_time = True
 
-        if self.feedback_queue is not None:
+        if self.feedback_recorder is not None:
             if self.backend == "nsvm":
                 compilation_feedback = self.pipeline.collect_compilation_feedback()
                 if compilation_feedback is not None:
-                    self.feedback_queue.put(("compilation_feedback", compilation_feedback))
+                    self.feedback_recorder.record_compilation_feedback(compilation_feedback)
 
         time_before_initialization = time.perf_counter_ns()
 
@@ -170,10 +170,10 @@ class MainLoop:
 
         time_measurements = (time_before_initialization, time_after_initialization, time_after_execution, time_after_output)
 
-        if self.feedback_queue is not None:
+        if self.feedback_recorder is not None:
             if self.backend == "nsvm":
                 feedback_buffers = self.pipeline.collect_feedback_buffers()
-                self.feedback_queue.put(("execution_feedback", feedback_buffers, time_measurements))
+                self.feedback_recorder.record_execution_feedback(feedback_buffers, time_measurements)
 
         self.timing_statistics.provide_measurements(*time_measurements)
 
