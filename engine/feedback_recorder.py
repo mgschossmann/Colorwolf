@@ -6,5 +6,5 @@ class FeedbackRecorder(ABC):
         pass
 
     @abstractmethod
-    def record_execution_feedback(self, feedback_buffers, time_measurements):
+    def record_execution_feedback(self, feedback_buffers, time_measurements, monotonic_time):
         pass

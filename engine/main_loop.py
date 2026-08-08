@@ -173,7 +173,7 @@ class MainLoop:
         if self.feedback_recorder is not None:
             if self.backend == "nsvm":
                 feedback_buffers = self.pipeline.collect_feedback_buffers()
-                self.feedback_recorder.record_execution_feedback(feedback_buffers, time_measurements)
+                self.feedback_recorder.record_execution_feedback(feedback_buffers, time_measurements, self.current_monotonic_time)
 
         self.timing_statistics.provide_measurements(*time_measurements)
 

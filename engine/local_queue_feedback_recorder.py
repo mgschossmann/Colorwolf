@@ -8,5 +8,5 @@ class LocalQueueFeedbackRecorder(FeedbackRecorder):
     def record_compilation_feedback(self, compilation_feedback):
         self.queue.put(("compilation_feedback", compilation_feedback))
 
-    def record_execution_feedback(self, feedback_buffers, time_measurements):
+    def record_execution_feedback(self, feedback_buffers, time_measurements, monotonic_time):
         self.queue.put(("execution_feedback", feedback_buffers, time_measurements))
